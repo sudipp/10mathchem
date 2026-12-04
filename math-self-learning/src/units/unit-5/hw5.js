@@ -1,0 +1,336 @@
+// HW #5: graphing square-root and cube-root functions (Day 5).
+// Every key point and intercept is an exact string that sympy checks on the curve
+// (verify_sympy.py `points` check); the graph plots each point at (x, f(x)).
+const R = String.raw
+const num = s => String(s).split('/').map(Number).reduce((p, q) => p / q)
+const ALL = R`\{\text{All real numbers.}\}`
+const PARENT = {
+  sqrt: { tex: R`y = \sqrt x`, pts: R`$(0, 0)$, $(1, 1)$, $(4, 2)$`, form: R`y = a\sqrt{b(x - h)} + k`, f: Math.sqrt, legend: 'parent y = √x' },
+  cbrt: { tex: R`y = \sqrt[3]x`, pts: R`$(-1, -1)$, $(0, 0)$, $(1, 1)$`, form: R`y = a\sqrt[3]{b(x - h)} + k`, f: Math.cbrt, legend: 'parent y = ∛x' },
+}
+
+// g: kind ('sqrt' | 'cbrt'), a, b, h, k (numbers); match, moves, more, xText, yText (step text);
+// pts: [[x, y, where?]] exact strings (where: 'below' puts the label under the dot, 'none' hides it);
+// xint: [x, where?] or null; yint: [y, where?] or null; dom, ran (LaTeX, default all reals);
+// expr (sympy), result (optional simpler equivalent form); summary (LaTeX line for the answer); parent (show it in the answer).
+const graph = (prompt, g) => {
+  const sq = g.kind === 'sqrt', P = PARENT[g.kind]
+  const { a, b = 1, h, k } = g
+  const f = x => a * P.f(b * (x - h)) + k
+  const dom = g.dom ?? ALL, ran = g.ran ?? ALL
+  const start = [String(h), String(k), g.start]
+  const ints = [...(g.xint ? [[g.xint[0], '0', g.xint[1]]] : []), ...(g.yint ? [['0', g.yint[0], g.yint[1]]] : [])]
+  const seen = new Set()
+  const at = list => list.map(([x, , w]) => { const X = num(x); return [X, f(X), w] }).filter(([x, y]) => {
+    const key = `${x.toFixed(6)},${y.toFixed(6)}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+  const [S, K, I] = [at([start]), at(g.pts), at(ints)]
+  const dots = (pts, style) => [
+    { kind: 'dots', pts: pts.filter(p => p[2] !== 'none').map(([x, y, w]) => w ? [x, y, w] : [x, y]), style, labels: true },
+    { kind: 'dots', pts: pts.filter(p => p[2] === 'none').map(([x, y]) => [x, y]), style },
+  ]
+  const shape = sq
+    ? R`The graph starts at $x = ${h}$ and goes **right**, so the domain is $${dom}$. It starts at $y = ${k}$ and goes **${a > 0 ? 'up' : 'down'}** (${a > 0 ? R`$a > 0$` : R`$a < 0$ flips it down`}), so the range is $${ran}$.`
+    : R`A cube root accepts every input (even negatives) and gives every output, so the domain and the range are both $${ALL}$.`
+  return {
+    type: 'steps', prompt,
+    steps: [
+      R`**Parent function:** $${P.tex}$, through ${P.pts}. Match $${P.form}$: ${g.match}`,
+      R`**Transformations:** ${g.moves}`,
+      R`**${sq ? 'Starting point' : 'Center (inflection point)'}:** $(h, k) = (${h}, ${k})$. **More points:** ${g.more}`,
+      R`**x-intercept** (set $y = 0$): ${g.xText} **y-intercept** (set $x = 0$): ${g.yText}`,
+      R`**Domain and range:** ${shape}`,
+    ],
+    answer: R`\begin{gathered}${g.summary ? R`${g.summary} \\ ` : ''}${g.parent ? R`\text{Parent: } ${P.tex} \\ ` : ''}\text{Domain: } ${dom} \\ \text{Range: } ${ran}\end{gathered}`,
+    check: { expr: g.expr, points: [start, ...g.pts, ...ints].map(([x, y]) => [x, y]), ...(g.result ? { result: g.result } : {}) },
+    plane: {
+      window: [-8, 8, -8, 8],
+      label: `Graph of ${g.legend}`,
+      legend: [[P.legend, 'alt'], [g.legend, '']],
+      items: [
+        { kind: 'fn', f: P.f, ...(sq ? { from: 0 } : {}), dashed: true, alt: true },
+        { kind: 'fn', f, ...(sq ? { from: h } : {}) },
+        ...dots(K, 'key'), ...dots(I, 'sol'), ...dots(S, 'vertex'),
+      ],
+    },
+  }
+}
+
+export default {
+  id: 'hw5', title: 'HW #5', name: 'Graphing Radical Functions', due: '', lesson: 6,
+  intro: 'Write each function as y = a√(b(x − h)) + k or y = a∛(b(x − h)) + k. Then (h, k) is the starting point (square root) or the center (cube root): plot it, add a few easy points, find the intercepts, and read off the domain and range. The dashed curve on each graph is the parent function.',
+  sections: [
+    {
+      title: 'Describe the transformation from the parent function. Identify the domain and range of each.', lesson: 6,
+      problems: [
+        graph(R`y = 2\sqrt[3]{x - 4} + 4`, {
+          kind: 'cbrt', a: 2, h: 4, k: 4,
+          match: R`$a = 2$, $b = 1$, $h = 4$, $k = 4$.`,
+          moves: R`$a = 2$: **vertical stretch** by a factor of $2$. Then translate **right 4** ($h = 4$) and **up 4** ($k = 4$).`,
+          more: R`$x = 5$: $2\sqrt[3]1 + 4 = 6$. $x = 3$: $2\sqrt[3]{-1} + 4 = 2$. $x = -4$: $2\sqrt[3]{-8} + 4 = 0$.`,
+          pts: [['5', '6'], ['3', '2'], ['-4', '0']],
+          xText: R`$2\sqrt[3]{x - 4} = -4 \Rightarrow \sqrt[3]{x - 4} = -2 \Rightarrow x - 4 = -8$, so $(-4, 0)$.`,
+          xint: ['-4'],
+          yText: R`$y = 2\sqrt[3]{-4} + 4 = 4 - 2\sqrt[3]4 \approx 0.83$, so $(0,\ 4 - 2\sqrt[3]4)$.`,
+          yint: ['4 - 2*real_root(4, 3)'],
+          expr: '2*real_root(x - 4, 3) + 4',
+          summary: R`\text{Vertical stretch by 2, right 4, up 4}`,
+          legend: 'y = 2∛(x − 4) + 4',
+        }),
+        graph(R`y = 1 + \frac{2}{3}\sqrt[3]{x - 1}`, {
+          kind: 'cbrt', a: 2 / 3, h: 1, k: 1,
+          match: R`rewrite it as $y = \tfrac23\sqrt[3]{x - 1} + 1$, so $a = \tfrac23$, $b = 1$, $h = 1$, $k = 1$.`,
+          moves: R`$0 < a < 1$: **vertical shrink** by a factor of $\tfrac23$. Then translate **right 1** and **up 1**.`,
+          more: R`$x = 2$: $\tfrac23(1) + 1 = \tfrac53$. $x = 0$: $\tfrac23(-1) + 1 = \tfrac13$. $x = -7$: $\tfrac23(-2) + 1 = -\tfrac13$.`,
+          pts: [['2', '5/3', 'none'], ['0', '1/3', 'below'], ['-7', '-1/3', 'below']],
+          xText: R`$\tfrac23\sqrt[3]{x - 1} = -1 \Rightarrow \sqrt[3]{x - 1} = -\tfrac32 \Rightarrow x - 1 = -\tfrac{27}{8}$, so $x = -\tfrac{19}{8}$: the point $\left(-\tfrac{19}8, 0\right)$.`,
+          xint: ['-19/8'],
+          yText: R`$y = \tfrac23\sqrt[3]{-1} + 1 = \tfrac13$, so $\left(0, \tfrac13\right)$.`,
+          yint: ['1/3'],
+          expr: '1 + Rational(2, 3)*real_root(x - 1, 3)',
+          summary: R`\text{Vertical shrink by } \tfrac23 \text{, right 1, up 1}`,
+          legend: 'y = 1 + (2/3)∛(x − 1)',
+        }),
+        graph(R`y = -\frac{1}{2}\sqrt{x + 6} - 5`, {
+          kind: 'sqrt', a: -1 / 2, h: -6, k: -5,
+          match: R`$a = -\tfrac12$, $b = 1$, $h = -6$ (because $x + 6 = x - (-6)$), $k = -5$.`,
+          moves: R`$a < 0$: **reflect over the x-axis**. $|a| = \tfrac12$: **vertical shrink** by a factor of $\tfrac12$. Then translate **left 6** and **down 5**.`,
+          more: R`$x = -5$: $-\tfrac12\sqrt1 - 5 = -\tfrac{11}2$. $x = -2$: $-\tfrac12\sqrt4 - 5 = -6$. $x = 3$: $-\tfrac12\sqrt9 - 5 = -\tfrac{13}2$.`,
+          pts: [['-5', '-11/2', 'below'], ['-2', '-6'], ['3', '-13/2']],
+          xText: R`$-\tfrac12\sqrt{x + 6} = 5 \Rightarrow \sqrt{x + 6} = -10$. A square root is never negative, so there is **no x-intercept** (the graph stays at or below $y = -5$).`,
+          xint: null,
+          yText: R`$y = -\tfrac12\sqrt6 - 5 = -5 - \tfrac{\sqrt6}2 \approx -6.22$.`,
+          yint: ['-5 - sqrt(6)/2', 'below'],
+          dom: R`x \ge -6`, ran: R`y \le -5`,
+          expr: '-sqrt(x + 6)/2 - 5',
+          summary: R`\text{Reflect over the x-axis, vertical shrink by } \tfrac12 \text{, left 6, down 5}`,
+          legend: 'y = −(1/2)√(x + 6) − 5',
+        }),
+        graph(R`y = -3\sqrt[3]{x - 1} + 1`, {
+          kind: 'cbrt', a: -3, h: 1, k: 1,
+          match: R`$a = -3$, $b = 1$, $h = 1$, $k = 1$.`,
+          moves: R`$a < 0$: **reflect over the x-axis**. $|a| = 3$: **vertical stretch** by a factor of $3$. Then translate **right 1** and **up 1**.`,
+          more: R`$x = 2$: $-3(1) + 1 = -2$. $x = 0$: $-3(-1) + 1 = 4$. $x = -7$: $-3(-2) + 1 = 7$.`,
+          pts: [['2', '-2', 'below'], ['0', '4'], ['-7', '7', 'below']],
+          xText: R`$-3\sqrt[3]{x - 1} = -1 \Rightarrow \sqrt[3]{x - 1} = \tfrac13 \Rightarrow x - 1 = \tfrac1{27}$, so $x = \tfrac{28}{27}$: the point $\left(\tfrac{28}{27}, 0\right)$.`,
+          xint: ['28/27', 'below'],
+          yText: R`$y = -3\sqrt[3]{-1} + 1 = 4$, so $(0, 4)$.`,
+          yint: ['4'],
+          expr: '-3*real_root(x - 1, 3) + 1',
+          summary: R`\text{Reflect over the x-axis, vertical stretch by 3, right 1, up 1}`,
+          legend: 'y = −3∛(x − 1) + 1',
+        }),
+        graph(R`y = \sqrt{4x + 4} - 4`, {
+          kind: 'sqrt', a: 1, b: 4, h: -1, k: -4,
+          match: R`**factor out $b$** first: $\sqrt{4x + 4} = \sqrt{4(x + 1)}$, so $a = 1$, $b = 4$, $h = -1$, $k = -4$.`,
+          moves: R`$b = 4$: **horizontal shrink** by a factor of $\tfrac14$. (Same graph as $y = 2\sqrt{x + 1} - 4$, since $\sqrt4 = 2$.) Then translate **left 1** and **down 4**.`,
+          more: R`Pick $x$ so $4(x + 1)$ is a perfect square. $x = -\tfrac34$: $\sqrt1 - 4 = -3$. $x = 0$: $\sqrt4 - 4 = -2$. $x = 3$: $\sqrt{16} - 4 = 0$.`,
+          pts: [['-3/4', '-3', 'none'], ['0', '-2'], ['3', '0']],
+          start: 'below',
+          xText: R`$\sqrt{4x + 4} = 4 \Rightarrow 4x + 4 = 16 \Rightarrow x = 3$ (check: $\sqrt{16} - 4 = 0$ ✓), so $(3, 0)$.`,
+          xint: ['3'],
+          yText: R`$y = \sqrt4 - 4 = -2$, so $(0, -2)$.`,
+          yint: ['-2'],
+          dom: R`x \ge -1`, ran: R`y \ge -4`,
+          expr: 'sqrt(4*x + 4) - 4', result: '2*sqrt(x + 1) - 4',
+          summary: R`\text{Horizontal shrink by } \tfrac14 \text{, left 1, down 4}`,
+          legend: 'y = √(4x + 4) − 4',
+        }),
+        graph(R`y = -2 + \sqrt[3]{27x + 54}`, {
+          kind: 'cbrt', a: 1, b: 27, h: -2, k: -2,
+          match: R`rewrite and **factor out $b$**: $y = \sqrt[3]{27(x + 2)} - 2$, so $a = 1$, $b = 27$, $h = -2$, $k = -2$.`,
+          moves: R`$b = 27$: **horizontal shrink** by a factor of $\tfrac1{27}$. (Same graph as $y = 3\sqrt[3]{x + 2} - 2$, since $\sqrt[3]{27} = 3$.) Then translate **left 2** and **down 2**.`,
+          more: R`$x = -1$: $\sqrt[3]{27} - 2 = 1$. $x = -3$: $\sqrt[3]{-27} - 2 = -5$. $x = 6$: $\sqrt[3]{216} - 2 = 4$.`,
+          pts: [['-1', '1', 'none'], ['-3', '-5'], ['6', '4']],
+          start: 'below',
+          xText: R`$\sqrt[3]{27x + 54} = 2 \Rightarrow 27x + 54 = 8 \Rightarrow x = -\tfrac{46}{27}$, so $\left(-\tfrac{46}{27}, 0\right)$.`,
+          xint: ['-46/27'],
+          yText: R`$y = \sqrt[3]{54} - 2 = 3\sqrt[3]2 - 2 \approx 1.78$ (because $54 = 27 \cdot 2$).`,
+          yint: ['3*real_root(2, 3) - 2'],
+          expr: '-2 + real_root(27*x + 54, 3)', result: '3*real_root(x + 2, 3) - 2',
+          summary: R`\text{Horizontal shrink by } \tfrac1{27} \text{, left 2, down 2}`,
+          legend: 'y = −2 + ∛(27x + 54)',
+        }),
+      ],
+    },
+    {
+      title: 'Identify the domain and range of each. Then sketch the graph.', lesson: 6,
+      problems: [
+        graph(R`y = -1 + \sqrt{x}`, {
+          kind: 'sqrt', a: 1, h: 0, k: -1,
+          match: R`rewrite it as $y = \sqrt x - 1$, so $a = 1$, $b = 1$, $h = 0$, $k = -1$.`,
+          moves: R`No stretch or reflection; just translate **down 1**.`,
+          more: R`$x = 1$: $\sqrt1 - 1 = 0$. $x = 4$: $\sqrt4 - 1 = 1$.`,
+          pts: [['1', '0'], ['4', '1']],
+          start: 'below',
+          xText: R`$\sqrt x = 1 \Rightarrow x = 1$, so $(1, 0)$.`,
+          xint: ['1'],
+          yText: R`$y = \sqrt0 - 1 = -1$: the starting point $(0, -1)$.`,
+          yint: ['-1'],
+          dom: R`x \ge 0`, ran: R`y \ge -1`,
+          expr: '-1 + sqrt(x)',
+          legend: 'y = −1 + √x',
+        }),
+        graph(R`y = \sqrt{x - 1} - 1`, {
+          kind: 'sqrt', a: 1, h: 1, k: -1,
+          match: R`$a = 1$, $b = 1$, $h = 1$, $k = -1$.`,
+          moves: R`Translate **right 1** and **down 1**.`,
+          more: R`$x = 2$: $\sqrt1 - 1 = 0$. $x = 5$: $\sqrt4 - 1 = 1$.`,
+          pts: [['2', '0'], ['5', '1']],
+          start: 'below',
+          xText: R`$\sqrt{x - 1} = 1 \Rightarrow x - 1 = 1 \Rightarrow x = 2$, so $(2, 0)$.`,
+          xint: ['2'],
+          yText: R`$x = 0$ gives $\sqrt{-1}$, which is not real, so there is **no y-intercept**.`,
+          yint: null,
+          dom: R`x \ge 1`, ran: R`y \ge -1`,
+          expr: 'sqrt(x - 1) - 1',
+          legend: 'y = √(x − 1) − 1',
+        }),
+        graph(R`y = 3 + \sqrt[3]{x}`, {
+          kind: 'cbrt', a: 1, h: 0, k: 3,
+          match: R`rewrite it as $y = \sqrt[3]x + 3$, so $a = 1$, $b = 1$, $h = 0$, $k = 3$.`,
+          moves: R`Translate **up 3**.`,
+          more: R`$x = 1$: $1 + 3 = 4$. $x = -1$: $-1 + 3 = 2$. $x = -8$: $-2 + 3 = 1$.`,
+          pts: [['1', '4'], ['-1', '2', 'below'], ['-8', '1', 'none']],
+          start: 'below',
+          xText: R`$\sqrt[3]x = -3 \Rightarrow x = (-3)^3 = -27$, so $(-27, 0)$ (off this grid, far to the left).`,
+          xint: ['-27'],
+          yText: R`$y = \sqrt[3]0 + 3 = 3$: the center $(0, 3)$.`,
+          yint: ['3'],
+          expr: '3 + real_root(x, 3)',
+          legend: 'y = 3 + ∛x',
+        }),
+        graph(R`y = 3 + \sqrt[3]{x + 6}`, {
+          kind: 'cbrt', a: 1, h: -6, k: 3,
+          match: R`rewrite it as $y = \sqrt[3]{x + 6} + 3$, so $a = 1$, $b = 1$, $h = -6$, $k = 3$.`,
+          moves: R`Translate **left 6** and **up 3**.`,
+          more: R`$x = -5$: $\sqrt[3]1 + 3 = 4$. $x = -7$: $\sqrt[3]{-1} + 3 = 2$. $x = 2$: $\sqrt[3]8 + 3 = 5$.`,
+          pts: [['-5', '4', 'none'], ['-7', '2', 'below'], ['2', '5']],
+          xText: R`$\sqrt[3]{x + 6} = -3 \Rightarrow x + 6 = -27 \Rightarrow x = -33$, so $(-33, 0)$ (off this grid).`,
+          xint: ['-33'],
+          yText: R`$y = \sqrt[3]6 + 3 \approx 4.82$, so $\left(0,\ 3 + \sqrt[3]6\right)$.`,
+          yint: ['3 + real_root(6, 3)', 'below'],
+          expr: '3 + real_root(x + 6, 3)',
+          legend: 'y = 3 + ∛(x + 6)',
+        }),
+        graph(R`y = -2 + \frac{2}{5}\sqrt{x}`, {
+          kind: 'sqrt', a: 2 / 5, h: 0, k: -2,
+          match: R`rewrite it as $y = \tfrac25\sqrt x - 2$, so $a = \tfrac25$, $b = 1$, $h = 0$, $k = -2$.`,
+          moves: R`$0 < a < 1$: **vertical shrink** by a factor of $\tfrac25$. Then translate **down 2**.`,
+          more: R`$x = 1$: $\tfrac25(1) - 2 = -\tfrac85$. $x = 4$: $\tfrac25(2) - 2 = -\tfrac65$.`,
+          pts: [['1', '-8/5'], ['4', '-6/5']],
+          start: 'below',
+          xText: R`$\tfrac25\sqrt x = 2 \Rightarrow \sqrt x = 5 \Rightarrow x = 25$, so $(25, 0)$ (off this grid).`,
+          xint: ['25'],
+          yText: R`$y = \tfrac25\sqrt0 - 2 = -2$: the starting point $(0, -2)$.`,
+          yint: ['-2'],
+          dom: R`x \ge 0`, ran: R`y \ge -2`,
+          expr: '-2 + Rational(2, 5)*sqrt(x)',
+          legend: 'y = −2 + (2/5)√x',
+        }),
+        graph(R`y = 4\sqrt{x - 4} - 2`, {
+          kind: 'sqrt', a: 4, h: 4, k: -2,
+          match: R`$a = 4$, $b = 1$, $h = 4$, $k = -2$.`,
+          moves: R`$a = 4$: **vertical stretch** by a factor of $4$. Then translate **right 4** and **down 2**.`,
+          more: R`$x = 5$: $4\sqrt1 - 2 = 2$. $x = 8$: $4\sqrt4 - 2 = 6$.`,
+          pts: [['5', '2'], ['8', '6', 'none']],
+          start: 'below',
+          xText: R`$4\sqrt{x - 4} = 2 \Rightarrow \sqrt{x - 4} = \tfrac12 \Rightarrow x - 4 = \tfrac14$, so $x = \tfrac{17}4$: the point $\left(\tfrac{17}4, 0\right)$.`,
+          xint: ['17/4'],
+          yText: R`$x = 0$ gives $\sqrt{-4}$, not real, so there is **no y-intercept**.`,
+          yint: null,
+          dom: R`x \ge 4`, ran: R`y \ge -2`,
+          expr: '4*sqrt(x - 4) - 2',
+          legend: 'y = 4√(x − 4) − 2',
+        }),
+        graph(R`y = \frac{2}{3}\sqrt[3]{x} - 5`, {
+          kind: 'cbrt', a: 2 / 3, h: 0, k: -5,
+          match: R`$a = \tfrac23$, $b = 1$, $h = 0$, $k = -5$.`,
+          moves: R`$0 < a < 1$: **vertical shrink** by a factor of $\tfrac23$. Then translate **down 5**.`,
+          more: R`$x = 1$: $\tfrac23 - 5 = -\tfrac{13}3$. $x = -1$: $-\tfrac23 - 5 = -\tfrac{17}3$. $x = \pm 8$: $\pm\tfrac43 - 5$, so $\left(8, -\tfrac{11}3\right)$ and $\left(-8, -\tfrac{19}3\right)$.`,
+          pts: [['1', '-13/3', 'none'], ['-1', '-17/3', 'below'], ['8', '-11/3', 'none'], ['-8', '-19/3', 'none']],
+          xText: R`$\tfrac23\sqrt[3]x = 5 \Rightarrow \sqrt[3]x = \tfrac{15}2 \Rightarrow x = \tfrac{3375}8 \approx 422$, far off this grid.`,
+          xint: ['3375/8'],
+          yText: R`$y = 0 - 5 = -5$: the center $(0, -5)$.`,
+          yint: ['-5'],
+          expr: 'Rational(2, 3)*real_root(x, 3) - 5',
+          legend: 'y = (2/3)∛x − 5',
+        }),
+        graph(R`y = \frac{2}{3}\sqrt[3]{x + 5}`, {
+          kind: 'cbrt', a: 2 / 3, h: -5, k: 0,
+          match: R`$a = \tfrac23$, $b = 1$, $h = -5$, $k = 0$.`,
+          moves: R`$0 < a < 1$: **vertical shrink** by a factor of $\tfrac23$. Then translate **left 5** (no vertical shift).`,
+          more: R`$x = -4$: $\tfrac23(1) = \tfrac23$. $x = -6$: $\tfrac23(-1) = -\tfrac23$. $x = 3$: $\tfrac23(2) = \tfrac43$.`,
+          pts: [['-4', '2/3', 'none'], ['-6', '-2/3', 'below'], ['3', '4/3']],
+          xText: R`$\sqrt[3]{x + 5} = 0 \Rightarrow x = -5$: the center $(-5, 0)$.`,
+          xint: ['-5'],
+          yText: R`$y = \tfrac23\sqrt[3]5 \approx 1.14$, so $\left(0,\ \tfrac23\sqrt[3]5\right)$.`,
+          yint: ['Rational(2, 3)*real_root(5, 3)', 'below'],
+          expr: 'Rational(2, 3)*real_root(x + 5, 3)',
+          legend: 'y = (2/3)∛(x + 5)',
+        }),
+        graph(R`y = -\frac{2}{5}\sqrt{x + 2} + 3`, {
+          kind: 'sqrt', a: -2 / 5, h: -2, k: 3,
+          match: R`$a = -\tfrac25$, $b = 1$, $h = -2$, $k = 3$.`,
+          moves: R`$a < 0$: **reflect over the x-axis**. $|a| = \tfrac25$: **vertical shrink** by a factor of $\tfrac25$. Then translate **left 2** and **up 3**.`,
+          more: R`$x = -1$: $-\tfrac25(1) + 3 = \tfrac{13}5$. $x = 2$: $-\tfrac25(2) + 3 = \tfrac{11}5$. $x = 7$: $-\tfrac25(3) + 3 = \tfrac95$.`,
+          pts: [['-1', '13/5', 'none'], ['2', '11/5'], ['7', '9/5', 'below']],
+          xText: R`$\tfrac25\sqrt{x + 2} = 3 \Rightarrow \sqrt{x + 2} = \tfrac{15}2 \Rightarrow x + 2 = \tfrac{225}4$, so $x = \tfrac{217}4$ (off this grid).`,
+          xint: ['217/4'],
+          yText: R`$y = -\tfrac25\sqrt2 + 3 = 3 - \tfrac{2\sqrt2}5 \approx 2.43$.`,
+          yint: ['3 - 2*sqrt(2)/5', 'below'],
+          dom: R`x \ge -2`, ran: R`y \le 3`,
+          expr: '-Rational(2, 5)*sqrt(x + 2) + 3',
+          legend: 'y = −(2/5)√(x + 2) + 3',
+        }),
+        graph(R`y = \frac{1}{2}\sqrt[3]{x + 4} - 1`, {
+          kind: 'cbrt', a: 1 / 2, h: -4, k: -1,
+          match: R`$a = \tfrac12$, $b = 1$, $h = -4$, $k = -1$.`,
+          moves: R`$0 < a < 1$: **vertical shrink** by a factor of $\tfrac12$. Then translate **left 4** and **down 1**.`,
+          more: R`$x = -3$: $\tfrac12 - 1 = -\tfrac12$. $x = -5$: $-\tfrac12 - 1 = -\tfrac32$. $x = 4$: $\tfrac12(2) - 1 = 0$.`,
+          pts: [['-3', '-1/2'], ['-5', '-3/2', 'none'], ['4', '0']],
+          start: 'below',
+          xText: R`$\tfrac12\sqrt[3]{x + 4} = 1 \Rightarrow \sqrt[3]{x + 4} = 2 \Rightarrow x + 4 = 8$, so $x = 4$: the point $(4, 0)$.`,
+          xint: ['4'],
+          yText: R`$y = \tfrac12\sqrt[3]4 - 1 \approx -0.21$.`,
+          yint: ['real_root(4, 3)/2 - 1', 'below'],
+          expr: 'Rational(1, 2)*real_root(x + 4, 3) - 1',
+          legend: 'y = (1/2)∛(x + 4) − 1',
+        }),
+        graph(R`y = \sqrt{9x} - 5`, {
+          kind: 'sqrt', a: 1, b: 9, h: 0, k: -5,
+          match: R`$a = 1$, $b = 9$, $h = 0$, $k = -5$.`,
+          moves: R`$b = 9$: **horizontal shrink** by a factor of $\tfrac19$. (Same graph as $y = 3\sqrt x - 5$, since $\sqrt9 = 3$.) Then translate **down 5**.`,
+          more: R`$x = 1$: $\sqrt9 - 5 = -2$. $x = 4$: $\sqrt{36} - 5 = 1$.`,
+          pts: [['1', '-2', 'below'], ['4', '1']],
+          xText: R`$\sqrt{9x} = 5 \Rightarrow 9x = 25 \Rightarrow x = \tfrac{25}9$, so $\left(\tfrac{25}9, 0\right)$.`,
+          xint: ['25/9', 'below'],
+          yText: R`$y = \sqrt0 - 5 = -5$: the starting point $(0, -5)$.`,
+          yint: ['-5'],
+          dom: R`x \ge 0`, ran: R`y \ge -5`,
+          expr: 'sqrt(9*x) - 5', result: '3*sqrt(x) - 5',
+          legend: 'y = √(9x) − 5',
+        }),
+        graph(R`y = \sqrt{4x - 4} + 2`, {
+          kind: 'sqrt', a: 1, b: 4, h: 1, k: 2,
+          match: R`**factor out $b$**: $\sqrt{4x - 4} = \sqrt{4(x - 1)}$, so $a = 1$, $b = 4$, $h = 1$, $k = 2$.`,
+          moves: R`$b = 4$: **horizontal shrink** by a factor of $\tfrac14$. (Same graph as $y = 2\sqrt{x - 1} + 2$.) Then translate **right 1** and **up 2**.`,
+          more: R`$x = 2$: $\sqrt4 + 2 = 4$. $x = 5$: $\sqrt{16} + 2 = 6$.`,
+          pts: [['2', '4'], ['5', '6']],
+          start: 'below',
+          xText: R`$\sqrt{4x - 4} = -2$ is impossible (a square root is never negative), so there is **no x-intercept**.`,
+          xint: null,
+          yText: R`$x = 0$ gives $\sqrt{-4}$, not real, so there is **no y-intercept**.`,
+          yint: null,
+          dom: R`x \ge 1`, ran: R`y \ge 2`,
+          expr: 'sqrt(4*x - 4) + 2', result: '2*sqrt(x - 1) + 2',
+          legend: 'y = √(4x − 4) + 2',
+        }),
+      ],
+    },
+  ],
+}
+
