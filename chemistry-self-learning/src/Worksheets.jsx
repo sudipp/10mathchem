@@ -8,10 +8,11 @@ import { CHAPTERS, WORKSHEETS, dueInfo } from './chapters.js'
 import { ConversionSheet } from './ch1.jsx'
 import { HalfLifeSheet, NuclearSheet, Unit2Sheet, WaveSheet } from './ch2.jsx'
 import { EconfigSheet, OrbitalSheet, TrendsSheet, Unit3Sheet } from './ch3.jsx'
+import { CalorimetrySheet, CurveSheet, SpecificHeatSheet, Unit5Sheet } from './ch5.jsx'
 import NarratedVideo from './NarratedVideo.jsx'
 import { REVIEW_VIDEOS } from './narrated.js'
 
-const EARLY_SHEETS = { conversions: ConversionSheet, waves: WaveSheet, nuclear: NuclearSheet, halflife: HalfLifeSheet, unit2: Unit2Sheet, orbitals: OrbitalSheet, econfig: EconfigSheet, trends: TrendsSheet, unit3: Unit3Sheet }
+const EARLY_SHEETS = { conversions: ConversionSheet, waves: WaveSheet, nuclear: NuclearSheet, halflife: HalfLifeSheet, unit2: Unit2Sheet, orbitals: OrbitalSheet, econfig: EconfigSheet, trends: TrendsSheet, unit3: Unit3Sheet, specheat: SpecificHeatSheet, curves: CurveSheet, calorimetry: CalorimetrySheet, unit5: Unit5Sheet }
 
 const sub = text => String(text).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d])
 

@@ -9,6 +9,7 @@ import { FlowchartDiagram, FlowchartReference } from './Flowchart.jsx'
 import { LESSON_WALK, nameFormula, walkCaption } from './nomenclature.js'
 import { CHAPTERS, WORKSHEETS, chapterOf, dueInfo } from './chapters.js'
 import { EARLY_LESSONS } from './lessons123.js'
+import { CH5_LESSONS } from './lessons5.js'
 import NarratedVideo from './NarratedVideo.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -171,7 +172,7 @@ const lessons = [
     more: [['VyjnMk-Ta10', 'Naming Acids Practice Problems'], ['PKA4CZwbZWU', 'Ionic vs. Molecular'], ['MV3uXga-u-s', 'What are the Diatomic Elements?']],
   },
 ]
-lessons.push(...EARLY_LESSONS)
+lessons.push(...EARLY_LESSONS, ...CH5_LESSONS)
 
 function Button({ children, className = '', ...props }) {
   return <button className={`button ${className}`} {...props}><span className="button-wash" aria-hidden="true" /><span className="button-label">{children}</span></button>

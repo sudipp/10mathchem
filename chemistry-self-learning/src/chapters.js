@@ -3,9 +3,10 @@ export const CHAPTERS = [
   { n: 2, title: 'Atomic Theory & Nuclear Chemistry' },
   { n: 3, title: 'Electron Configuration & Periodic Trends' },
   { n: 4, title: 'Lewis Structures & Nomenclature' },
+  { n: 5, title: 'Energy & Calorimetry' },
 ]
 
-// `lesson` is the index in the lessons array (App.jsx); Chapter 1-3 sheets name their lesson by id instead. `due` is YYYY-MM-DD.
+// `lesson` is the index in the lessons array (App.jsx); Chapter 1-3 and 5 sheets name their lesson by id instead. `due` is YYYY-MM-DD.
 export const WORKSHEETS = [
   { id: 'conversions', label: 'Conversion Practice', chapter: 1, lessonId: 'c1-factor' },
   { id: 'waves', label: 'Wave Calculations WS', chapter: 2, lessonId: 'c2-photon' },
@@ -22,6 +23,10 @@ export const WORKSHEETS = [
   { id: 'type2', label: 'Type II Ionic WS', chapter: 4, lesson: 8, due: '2026-11-10' },
   { id: 'type3', label: 'Type III WS', chapter: 4, lesson: 9, due: '2026-11-11' },
   { id: 'flowchart', label: 'Nomenclature Flowchart', chapter: 4, lesson: 10 },
+  { id: 'specheat', label: 'Specific Heat WS', chapter: 5, lessonId: 'c5-solve' },
+  { id: 'curves', label: 'Heating Curve WS', chapter: 5, lessonId: 'c5-curve-math' },
+  { id: 'calorimetry', label: 'Calorimetry WS', chapter: 5, lessonId: 'c5-calorimetry' },
+  { id: 'unit5', label: 'Unit 5 Exam Review', chapter: 5, lessonId: 'c5-specific' },
 ]
 
 export const chapterOf = n => CHAPTERS.find(c => c.n === n)

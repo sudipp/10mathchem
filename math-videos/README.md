@@ -8,7 +8,7 @@ and `unit-5` is Radical Expressions. Each video follows the class notes
 (Unit 5 has none, so its videos follow HW #1), ends with a timed "Your turn"
 problem, and checks the answer.
 
-The same pipeline makes the chemistry videos (`chem-1` to `chem-3`, see
+The same pipeline makes the chemistry videos (`chem-1` to `chem-3` and `chem-5`, see
 [Chemistry videos](#chemistry-videos) below).
 
 ## Folders
@@ -129,7 +129,7 @@ script text is sent.
 
 ## Chemistry videos
 
-Scripts live in `videos/chem-1` … `videos/chem-3` (Chapters 1–3) and share
+Scripts live in `videos/chem-1` … `videos/chem-3` and `videos/chem-5` and share
 `videos/chem.mjs`, which computes electron configurations, shorthand, and
 element lists with the chemistry site's engines
 (`../chemistry-self-learning/src/electrons.js`, `atomic.js`, `measure.js`), so
@@ -149,6 +149,12 @@ Chemistry views in `player.html`:
   falls, and hydrogen's bright lines), `circles` (atom and ion sizes),
   `tile` (one periodic-table box), and `models` (Dalton, plum pudding, gold
   foil, nuclear, Bohr, electron cloud, neutron).
+- `curve`: the heating (or `cooling: true`) curve of water, matching the site.
+  Part i draws at `drawAt[i-1]` (default: already drawn), turns orange at
+  `hl: [[part, marker]]`; `labels` (`text`, `x`, `y`, `color`, `size`; `T_f`
+  style subscripts) and `dots` (`x` on the energy axis 0–540, `T`) appear on
+  their markers. Chapter 5 scripts compute answers with
+  `../chemistry-self-learning/src/energy.js` and throw if they drift.
 - Every chemistry view accepts `title`, `notes`, and a `side` panel; with a
   `countdown`, a timer appears beside it.
 
@@ -156,13 +162,14 @@ Chemistry views in `player.html`:
 `../chemistry-self-learning/public/videos/chapter-2/` and writes
 `../chemistry-self-learning/src/videos/chapter-2.json`. Lessons point to their
 video with `narrated: 'chapter-2/07-nuclear'` in `src/lessons123.js`; the exam
-reviews appear on the Unit 2 and Unit 3 Exam Review worksheet tabs.
+reviews appear on the Unit 2, Unit 3 and Unit 5 Exam Review worksheet tabs.
 
 | Chapter | Videos |
 |---|---|
 | 1 Measurement | 01-prefixes, 02-conversion-factors, 03-temperature, 04-periodic-table |
 | 2 Atomic theory & nuclear | 01-atomic-theory, 02-atomic-structure, 03-average-mass, 04-waves, 05-photons, 06-bohr, 07-nuclear, 08-half-life, 09-exam-review |
 | 3 Electrons & trends | 01-blocks, 02-orbital-rules, 03-configurations, 04-shorthand, 05-ions, 06-radius, 07-ionization-electronegativity, 08-exam-review |
+| 5 Energy & calorimetry | 01-energy-heat, 02-specific-heat, 03-solving-q-mct, 04-heating-curves, 05-curve-calculations, 06-calorimetry, 07-exam-review |
 
 Each lesson video has a picture for every idea, an "Exam tip" scene, a timed
 "Your turn" problem with its answer, and a recap. The exam reviews are eight

@@ -1,6 +1,6 @@
 # Self Learning: beginner chemistry
 
-A React 19 learning site with thirty original written lessons across four
+A React 19 learning site with thirty-six original written lessons across five
 chapters, interactive SVG animations, curated video players, and
 feedback-based practice questions.
 
@@ -33,9 +33,10 @@ TCP 8080 for other devices to connect.
 
 Chapters and worksheets (with optional `YYYY-MM-DD` due dates) are listed in
 `src/chapters.js`. Chapter 4 lessons live in `App.jsx`; Chapters 1–3 live in
-`src/lessons123.js` (appended after Chapter 4, so worksheets link to them by
-`lessonId`). To add a chapter, add it to `CHAPTERS`, tag its lessons with
-`chapter: <n>`, and list its worksheets in `WORKSHEETS`.
+`src/lessons123.js` and Chapter 5 in `src/lessons5.js` (appended after Chapter 4,
+so worksheets link to them by `lessonId`). To add a chapter, add it to
+`CHAPTERS`, tag its lessons with `chapter: <n>`, and list its worksheets in
+`WORKSHEETS`.
 The Type I Ionic WS is due Nov 3, 2026, Type II Nov 10, and Type III
 Nov 11; due dates show as "Due today",
 "Due …", or "Was due …".
@@ -93,6 +94,22 @@ the Conversion Practice set is self-made and labeled as practice).
     hydrocarbons (alkanes), and the Ag/Cd/Zn and Pb/Sn exceptions. The
     animation walks seven compounds through the flowchart.
 
+### Chapter 5: Energy & Calorimetry
+
+Built from the Specific Heat, Heating & Cooling Curves and Calorimetry notes.
+Figures, reference tables and worksheet sections are in `src/ch5.jsx`; data and
+worksheet items in `src/ch5-data.js`; the math in `src/energy.js`.
+
+1. Energy, heat and temperature: conservation of energy, system and
+   surroundings, endothermic (+q) vs exothermic (−q), heat flows warm → cool.
+2. Specific heat and q = mcΔT (ΔT = final − initial; the sign of q).
+3. Solving for c, m, ΔT and the final temperature (the q / m c ΔT triangle).
+4. Heating and cooling curves: five parts, KE on slopes, PE on flats.
+5. Heating-curve calculations with the class values (ice 2.08, water 4.184,
+   steam 2.04 J/g·°C; ΔH_fus 334 and ΔH_vap 2260 J/g); each step rounded to
+   a whole number, as the notes say.
+6. Calorimetry: q_water = −q_metal, solving for T_f, c or a mass.
+
 ## Extra pages
 
 - `#/periodic-table`: all 118 elements with search, category and group
@@ -128,6 +145,12 @@ the Conversion Practice set is self-made and labeled as practice).
   answer keys (310 checks). Where a printed key has a mistake (for
   example, Rn-219 positron decay gives At-219, not Fr-219), the site shows
   the correct answer with a note.
+- Chapter 5 worksheet tabs: Specific Heat WS, Heating Curve WS, Calorimetry WS
+  and the Unit 5 Exam Review, each with the class-notes examples. Steps follow
+  the handwritten answer keys line by line; run `node scripts/verify_ch5.mjs`
+  to check every answer against the keys (184 checks). Notes flag where a
+  sheet’s numbers are not realistic (Calorimetry WS #1 uses 1500.0 g of water,
+  so aluminum comes out 3.39 J/g·°C) or a key has a slip.
 
 Animations have previous, next, play, pause, and restart controls. Electron
 motion can be disabled and defaults off for reduced-motion preferences.
@@ -136,9 +159,9 @@ The lesson selector supports arrow keys, Home, and End.
 
 ## Videos and outside resources
 
-Every Chapter 1–3 lesson has its own narrated, captioned video (2–3 minutes)
-hosted with the site in `public/videos/chapter-N/`, plus an exam-review video
-on the Unit 2 and Unit 3 Exam Review worksheet tabs. They are made with the
+Every Chapter 1–3 and Chapter 5 lesson has its own narrated, captioned video
+(2–3 minutes) hosted with the site in `public/videos/chapter-N/`, plus an
+exam-review video on the Unit 2, Unit 3 and Unit 5 Exam Review worksheet tabs. They are made with the
 pipeline in `../math-videos` (see its README) and listed in
 `src/videos/chapter-N.json`; `src/narrated.js` and `src/NarratedVideo.jsx`
 show them.

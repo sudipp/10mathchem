@@ -196,6 +196,8 @@ header{position:absolute;left:44px;right:44px;top:26px;display:flex;justify-cont
 .circ-sub{font:600 18px 'IBM Plex Mono',monospace;color:#6b756d}
 /* element tile */
 .tile{width:300px;height:360px;background:#fffdf7;border:4px solid #2E4036;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.curve-box{background:#fffdf7;border:1px solid #e1e2d9;border-radius:26px;padding:12px 18px}
+.phase-curve{display:block}
 .tile .tz{font:700 44px 'IBM Plex Mono',monospace}.tile .ts{font-size:120px;font-weight:800;line-height:1;letter-spacing:-.04em}
 .tile .tn{font-size:30px;font-weight:600}.tile .tm{font:600 28px 'IBM Plex Mono',monospace;color:#536157}
 .tile .on{color:#CC5833}
@@ -537,6 +539,8 @@ function build(s) {
     stage.append(chemModels(s, v))
   } else if (v.kind === 'tile') {
     stage.append(chemTile(s, v))
+  } else if (v.kind === 'curve') {
+    stage.append(chemCurve(s, v))
   }
   // shrink the scene to fit the stage if needed
   const sw = outer.clientWidth, sh = outer.clientHeight
@@ -755,6 +759,52 @@ function chemCircles(s, v) {
     w.append(reveal(it, mark(s, c.at)))
   }
   return wrapWithSide(s, v, w)
+}
+
+// curve: the heating (or cooling) curve of water, as on the chemistry site. Part i (1-5) draws at drawAt[i-1]
+// (default: already drawn), turns orange at hl [[part, marker]], and labels/dots appear at their markers.
+// Text may use T_f-style subscripts.
+const subTex = t => String(t).replace(/_([a-z]+)/g, '<tspan dy="6" font-size="0.7em">$1</tspan><tspan dy="-6">\u200b</tspan>')
+function chemCurve(s, v) {
+  const W = 700, H = 420, x0 = 90, x1 = 670, yTop = 40, yBot = 360
+  const heat = [[0, -40], [60, 0], [140, 0], [300, 100], [480, 100], [540, 135]], cool = [[0, 135], [60, 100], [240, 100], [400, 0], [480, 0], [540, -40]]
+  const pts = v.cooling ? cool : heat
+  const X = x => x0 + x * (x1 - x0) / 540, Y = T => yBot - (T + 40) * (yBot - yTop) / 185
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'phase-curve' })
+  svgEl('line', { x1: x0, y1: yBot, x2: x1, y2: yBot, stroke: '#2E4036', 'stroke-width': 3 }, svg)
+  svgEl('line', { x1: x0, y1: yBot, x2: x0, y2: yTop - 10, stroke: '#2E4036', 'stroke-width': 3 }, svg)
+  for (const T of [0, 100]) {
+    svgEl('line', { x1: x0, x2: x1, y1: Y(T), y2: Y(T), stroke: '#879783', 'stroke-dasharray': '7 8', 'stroke-width': 2 }, svg)
+    svgEl('text', { x: x0 - 12, y: Y(T) + 8, 'text-anchor': 'end', 'font-size': 24, 'font-weight': 700, fill: '#2E4036' }, svg).textContent = `${T} °C`
+  }
+  const ax = svgEl('text', { x: (x0 + x1) / 2, y: H - 14, 'text-anchor': 'middle', 'font-size': 22, fill: '#536448' }, svg)
+  ax.textContent = v.cooling ? 'Energy released →' : 'Energy absorbed →'
+  const ay = svgEl('text', { x: 26, y: (yTop + yBot) / 2, 'text-anchor': 'middle', 'font-size': 22, fill: '#536448', transform: `rotate(-90 26 ${(yTop + yBot) / 2})` }, svg)
+  ay.textContent = 'Temperature'
+  pts.slice(0, -1).forEach((p, i) => {
+    const q = pts[i + 1], d = `M${X(p[0])},${Y(p[1])} L${X(q[0])},${Y(q[1])}`
+    const base = svgEl('path', { d, stroke: '#2E4036', 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none', pathLength: 1000 }, svg)
+    const at = v.drawAt?.[i]
+    if (at == null) draws.push({ el: base, at: -9 })
+    else if (at === false) base.style.display = 'none'
+    else draws.push({ el: base, at: mark(s, at) })
+    for (const [part, m] of v.hl ?? []) if (part === i + 1) reveal(svgEl('path', { d, stroke: '#CC5833', 'stroke-width': 11, 'stroke-linecap': 'round', fill: 'none' }, svg), mark(s, m))
+    if (v.numbers !== false) {
+      const flat = p[1] === q[1], mx = (X(p[0]) + X(q[0])) / 2 + (flat ? 0 : -24), my = (Y(p[1]) + Y(q[1])) / 2 + (flat ? -28 : 10)
+      const g = svgEl('g', {}, svg)
+      svgEl('circle', { cx: mx, cy: my, r: 18, fill: '#fffdf7', stroke: '#2E4036', 'stroke-width': 2 }, g)
+      svgEl('text', { x: mx, y: my + 8, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: '#2E4036' }, g).textContent = i + 1
+      const at2 = v.drawAt?.[i]; if (at2 === false) g.style.display = 'none'; else reveal(g, at2 == null ? 0 : mark(s, at2))
+    }
+  })
+  for (const lb of v.labels ?? []) {
+    const e = svgEl('text', { x: lb.x, y: lb.y, 'text-anchor': lb.anchor ?? 'start', 'font-size': lb.size ?? 24, 'font-weight': 800, fill: lb.color ?? '#3D6B9A' }, svg)
+    e.innerHTML = subTex(lb.text)
+    reveal(e, mark(s, lb.at))
+  }
+  for (const d of v.dots ?? []) reveal(svgEl('circle', { cx: X(d.x), cy: Y(d.T), r: 11, fill: '#CC5833' }, svg), mark(s, d.at))
+  const box = $('div', 'curve-box'); box.append(svg)
+  return wrapWithSide(s, v, box)
 }
 
 function chemTile(s, v) {
