@@ -96,7 +96,10 @@ the same view boxes (`src/mapView.js`), so the site and the video match.
 Practice questions quote only public-domain texts: translations published in
 1929 or earlier (for example Jowett, Rawlinson, Perrin, Legge, Rodwell, Yule,
 Gibb, Markham, Maudslay and Waterworth), texts first written in English
-(Locke, Adam Smith, Bradford, Cook) and the King James Bible. Each quotation
+(Locke, Adam Smith, Bradford, Cook) and the King James Bible. Chapters on the
+twentieth century also quote works of the U.S. federal government (presidential
+addresses, State Department documents), which are public domain, and United
+Nations declarations and resolutions, which the UN allows to be reproduced. Each quotation
 was copied from an online scan or sourcebook page and is cited with its
 translator and year in the chapter file. Explanations are original, and
 `factCheck` notes flag places where the class notes differ from standard

@@ -4,7 +4,7 @@ Free, self-paced lessons for 10th-grade chemistry, math and world history by Per
 
 ## Chemistry: atoms, electrons & bonds
 
-Now available: Chapter 1, Measurement & Reference Sheets; Chapter 2, Atomic Theory & Nuclear Chemistry; Chapter 3, Electron Configuration & Periodic Trends; and Chapter 4, Lewis Structures & Nomenclature. Animated lessons, narrated videos with exam reviews, a periodic table, and step-by-step help for every worksheet and unit review.
+Now available: Chapter 1, Measurement & Reference Sheets; Chapter 2, Atomic Theory & Nuclear Chemistry; Chapter 3, Electron Configuration & Periodic Trends; Chapter 4, Lewis Structures & Nomenclature; and Chapter 5, Energy & Calorimetry. Animated lessons, narrated videos with exam reviews, a periodic table, and step-by-step help for every worksheet and unit review.
 
 [Open chemistry](https://perspireai.com/chemistry/)
 
@@ -16,7 +16,7 @@ Now available: Unit 0, Linear, Absolute Value & Piecewise Functions; Unit 1, Qua
 
 ## World history, one chapter a day
 
-Now available: Chapters 10–25, from the Greek city-states and Rome through the Silk Roads, Islam, East Asia, India and the Indian Ocean, Christendom, the Mongols, Africa, medieval Europe and the Americas, to the transoceanic voyages, early modern Europe and the Atlantic slave trade (to about 1800). Each chapter is an hour-long plan: the big question, an interactive timeline, an animated map, a short lesson with cause and effect, flashcards, a narrated video, and AP-style practice with sources, short answers and an essay outline.
+Now available: Chapters 10–38, from the Greek city-states and Rome through the Silk Roads, Islam, East Asia, India and the Indian Ocean, Christendom, the Mongols, Africa, medieval Europe and the Americas, to the transoceanic voyages, early modern Europe and the Atlantic slave trade, East Asia and the Islamic empires, the Atlantic revolutions, industrialization and the new imperialism, the two world wars and the Cold War, decolonization and today’s global world. Each chapter is an hour-long plan: the big question, an interactive timeline, an animated map, a short lesson with cause and effect, flashcards, a narrated video, and AP-style practice with sources, short answers and an essay outline.
 
 [Open world history](https://perspireai.com/history/)
 

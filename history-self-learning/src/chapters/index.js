@@ -1,6 +1,7 @@
 // Every chapter's title, era and big question, in textbook order (Bentley & Ziegler, Traditions & Encounters, 5th ed.).
 // The full chapter (./ch<n>.js) and its map (../maps/ch<n>.js) load only when the chapter is opened.
 const CLASSICAL = 'Classical era', POST = 'Postclassical era', CROSS = 'Age of cross-cultural interaction', GLOBAL = 'Early modern era'
+const REVOLUTION = 'Age of revolution, industry and empire', MODERN = 'Contemporary global realignments'
 
 export const CHAPTER_LIST = [
   { n: 10, title: 'Mediterranean Society: The Greek Phase', short: 'The Greek Phase', era: 'c. 2200 – 31 BCE', part: CLASSICAL,
@@ -35,4 +36,30 @@ export const CHAPTER_LIST = [
     question: 'How did European conquest, disease and colonial economies remake the Americas and reach into Oceania?' },
   { n: 25, title: 'Africa and the Atlantic World', short: 'Africa & the Atlantic', era: 'c. 1450 – 1888 CE', part: GLOBAL,
     question: 'How did the Atlantic slave trade reshape African states and societies, and how did enslaved Africans shape the Americas?' },
+  { n: 26, title: 'Tradition and Change in East Asia', short: 'East Asia', era: '1368 – 1800 CE', part: GLOBAL,
+    question: 'How did the Ming, the Qing and Tokugawa Japan keep their traditions strong while trade and new ideas pressed in from outside?' },
+  { n: 27, title: 'The Islamic Empires', short: 'Islamic Empires', era: 'c. 1300 – 1800 CE', part: GLOBAL,
+    question: 'How did the Ottoman, Safavid and Mughal empires use gunpowder, religion and trade to rule huge diverse populations, and why did they weaken?' },
+  { n: 28, title: 'Revolutions and National States in the Atlantic World', short: 'Atlantic Revolutions', era: '1750 – 1900 CE', part: REVOLUTION,
+    question: 'How did Enlightenment ideas spark revolutions in America, France, Haiti and Latin America, and how did nationalism build new states?' },
+  { n: 29, title: 'The Making of Industrial Society', short: 'Industrial Society', era: 'c. 1700 – 1914 CE', part: REVOLUTION,
+    question: 'Why did industrialization begin in Britain, and how did factories, railroads and new ideas change work, families and the world economy?' },
+  { n: 30, title: 'The Americas in the Age of Independence', short: 'The Americas', era: '1783 – 1920 CE', part: REVOLUTION,
+    question: 'How did the United States, Canada and the new Latin American nations grow after independence, and who was left out?' },
+  { n: 31, title: 'Societies at Crossroads', short: 'Societies at Crossroads', era: '1800 – 1914 CE', part: REVOLUTION,
+    question: 'How did the Ottoman Empire, Russia, China and Japan respond to pressure from industrial powers, and why did only Japan rise as a great power?' },
+  { n: 32, title: 'The Building of Global Empires', short: 'Global Empires', era: 'c. 1750 – 1914 CE', part: REVOLUTION,
+    question: 'Why did industrial nations rush to build empires in Asia, Africa and the Pacific, and how did colonized peoples respond?' },
+  { n: 33, title: 'The Great War: The World in Upheaval', short: 'The Great War', era: '1914 – 1923 CE', part: MODERN,
+    question: 'How did a murder in Sarajevo become a total, global war, and how did the war and the peace remake the world?' },
+  { n: 34, title: 'An Age of Anxiety', short: 'Age of Anxiety', era: '1917 – 1939 CE', part: MODERN,
+    question: 'How did the Great Depression and lost faith in progress open the way for communism in the Soviet Union and fascism in Italy and Germany?' },
+  { n: 35, title: 'Nationalism and Political Identities in Asia, Africa, and Latin America', short: 'Nationalism Worldwide', era: 'c. 1910 – 1940 CE', part: MODERN,
+    question: 'How did people in India, China, Africa and Latin America build national identities and challenge foreign domination between the wars, and why did Japan turn to conquest?' },
+  { n: 36, title: 'New Conflagrations: World War II and the Cold War', short: 'World War II & Cold War', era: '1931 – 1972 CE', part: MODERN,
+    question: 'How did Japanese and German aggression lead to a second world war, and how did the victors split the world into a Cold War that spread from Europe to Korea and Cuba?' },
+  { n: 37, title: 'The End of Empire', short: 'The End of Empire', era: '1945 – 1990s CE', part: MODERN,
+    question: 'How did the peoples of Asia, Africa and the Middle East win independence, and what challenges did the new nations face?' },
+  { n: 38, title: 'A World without Borders', short: 'A World without Borders', era: '1945 – present', part: MODERN,
+    question: 'How have the end of the Cold War, global trade, technology, migration and shared problems tied the world together since 1945, and who has gained or lost?' },
 ]
