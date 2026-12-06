@@ -26,7 +26,7 @@ Then open `http://localhost:8080/` (or `http://<computer-name>.local:8080/`
 from another device on the same Wi-Fi). On Windows you can also run
 `site-host/Start Self Learning Sites.bat`.
 
-## Host on the web (Hostinger)
+## Host on the web
 
 `npm run build` in the repository root builds both sites and combines them into
 one static folder, `dist/`: `index.html` is the hub, plus `chemistry/`, `math/`
