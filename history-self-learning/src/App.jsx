@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowRight, BookOpen, Check, Clock, Compass, Landmark, Map as MapIcon, Play, Sigma, Atom } from 'lucide-react'
 import MapPlayer from './MapPlayer.jsx'
 import Timeline from './Timeline.jsx'
@@ -6,6 +6,8 @@ import { Chain, Flashcards, LeqBuilder, McqSet, Recall, Saq, YouTube } from './B
 import { CHAPTERS, DAY_STEPS, TRACKS, chapterBy, loadAllTimelines, loadChapter, useStored } from './shared.js'
 import { CHAPTER_LIST } from './chapters/index.js'
 import { chapterVideo, minutes } from './narrated.js'
+
+const SemesterReview = lazy(() => import('./review/SemesterReview.jsx'))
 
 function useRoute() {
   const read = () => window.location.hash.replace(/^#\/?/, '')
@@ -19,19 +21,21 @@ export default function App() {
   const m = /^chapter\/(\d+)/.exec(route)
   const chapter = m ? chapterBy(m[1]) : null
   const isTimeline = route.startsWith('timeline')
+  const isReview = route === 'semester-review'
   useEffect(() => { window.scrollTo(0, 0) }, [route])
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="nav">
       <a href="#/" className="brand"><Landmark size={22} />Self Learning<span>.</span></a>
       <nav aria-label="Main">
-        <a href="#/" aria-current={!chapter && !isTimeline ? 'page' : undefined}>Chapters</a>
+        <a href="#/" aria-current={!chapter && !isTimeline && !isReview ? 'page' : undefined}>Chapters</a>
         <a href="#/timeline" aria-current={isTimeline ? 'page' : undefined}>Timeline</a>
+        <a href="#/semester-review" aria-current={isReview ? 'page' : undefined}>2-hour review</a>
         <a href="/chemistry/" className="nav-switch"><Atom size={14} /> Chemistry</a>
         <a href="/math/" className="nav-switch"><Sigma size={14} /> Math</a>
       </nav>
     </header>
-    <main id="main">{chapter ? <ChapterLoader key={chapter.n} n={chapter.n} /> : isTimeline ? <TimelinePage /> : <Home />}</main>
+    <main id="main">{isReview ? <Suspense fallback={<p className="wrap">Loading the semester review…</p>}><SemesterReview /></Suspense> : chapter ? <ChapterLoader key={chapter.n} n={chapter.n} /> : isTimeline ? <TimelinePage /> : <Home />}</main>
     <footer><p><strong>Self Learning · World History.</strong> Original explanations and maps; primary sources are public-domain translations. Map data: Natural Earth. Videos remain with their creators.</p><p>Progress is saved on this device only.</p></footer>
   </>
 }
@@ -48,6 +52,7 @@ function Home() {
       <h1>World history,<br /><em>one chapter a day.</em></h1>
       <p>About an hour a day: a big question, a timeline, an animated map, a short lesson, and AP-style practice with answers.</p>
       <a className="btn accent big" href={`#/chapter/${next.n}`}>Start today’s chapter: {next.short} <ArrowRight size={17} /></a>
+      <p style={{ marginTop: 18 }}><a href="#/semester-review">Exam tomorrow? Review Chapters 10–25 as one interactive, two-hour story →</a> · <a href="history-120-minute-review.html">offline copy</a></p>
     </section>
     <section className="wrap">
       <h2 className="sec-title">Chapters</h2>

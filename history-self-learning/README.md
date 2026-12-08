@@ -42,6 +42,47 @@ done” saves progress on the device (localStorage).
    context, evidence sorting, complexity), and a five-question exit ticket to
    repeat the next day.
 
+## Two-hour semester review (Chapters 10–25)
+
+Open `#/semester-review`, or use **2-hour review** in the navigation. This is
+a separate, beginner-friendly review; the existing daily chapter lessons and
+their saved progress are unchanged.
+
+- Five minutes of foundations, sixteen six-minute chapter stories, four minutes
+  of connections, and fifteen minutes of multiple-choice/short-answer practice.
+- Original summaries follow the supplied *History Ch 10-25 Combined.pdf* in
+  chapter order, with combined-PDF page references, highlighted evidence, plain
+  definitions, cause-and-effect chains and cautions about misleading slide claims.
+- The teacher's supplied theme sheet informs the five lenses: environment,
+  culture, state-building, economic/labor systems and social structures.
+  Practice emphasizes evidence, explanation, comparison and continuity/change.
+  The sheet is not treated as actual exam questions or permission to expand
+  the assignment to the entire AP course.
+- Sixteen chapter checkpoints, sixteen different final MCQs with explanations,
+  chapter short answers, two final short answers and optional thematic drills.
+  Writing is self-assessed against models/rubrics, not automatically graded.
+- Progress, flags, answers and writing save locally under a dedicated key.
+  The optional timer runs across reloads while active; pause it for breaks.
+  Storage failures are reported. Nothing uploads, and time expiry locks nothing.
+- **Print full guide** prints all chapters and answer keys, not only the active
+  chapter. Highlights are review priorities, never predictions of an exam.
+
+Generate a portable, self-contained page that can be opened by double-clicking:
+
+```powershell
+npm run build:review
+```
+
+The output is written to `public/history-120-minute-review.html` (tracked, and
+served at `/history/history-120-minute-review.html`) and copied to
+`..\History\history-120-minute-review.html`. It contains the script and styles
+inline, needs no server or network, and uses system fonts. Re-run the command
+and commit the `public/` copy whenever `src/review/` changes.
+Browser policies can restrict saving for local files; the page reports storage
+failures and remains usable. `History/` stays git-ignored; the review source is
+in `src/review/`. Run `npm run test:review`, `npm run lint`, and
+`npm run build` to validate the content invariants and integration.
+
 ## Adding a chapter
 
 Each chapter is three files; nothing else needs to change (the chapter list,

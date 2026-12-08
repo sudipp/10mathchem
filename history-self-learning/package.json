@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:review": "node tools/build-review.mjs",
+    "test:review": "node --test tools/review.test.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
