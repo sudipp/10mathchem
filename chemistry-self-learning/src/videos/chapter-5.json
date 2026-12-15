@@ -1,0 +1,23 @@
+{
+ "01-energy-heat": {
+  "seconds": 133
+ },
+ "02-specific-heat": {
+  "seconds": 181
+ },
+ "03-solving-q-mct": {
+  "seconds": 165
+ },
+ "04-heating-curves": {
+  "seconds": 160
+ },
+ "05-curve-calculations": {
+  "seconds": 178
+ },
+ "06-calorimetry": {
+  "seconds": 178
+ },
+ "07-exam-review": {
+  "seconds": 285
+ }
+}

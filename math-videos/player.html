@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../math-self-learning/node_modules/katex/dist/katex.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet" />
+<script src="../math-self-learning/node_modules/katex/dist/katex.min.js"></script>
+<script src="../math-self-learning/node_modules/katex/dist/contrib/mhchem.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#F2F0E9;font-family:'Plus Jakarta Sans',sans-serif;color:#2E4036;-webkit-font-smoothing:antialiased}
+#frame{position:relative;width:1280px;height:720px}
+header{position:absolute;left:44px;right:44px;top:26px;display:flex;justify-content:space-between;align-items:center}
+.tag{font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a33d20}
+.chapters{display:flex;gap:6px}
+.chapters span{font:500 12px 'IBM Plex Mono',monospace;padding:6px 12px;border-radius:20px;color:#8a948b;border:1px solid #d5dacd}
+.chapters span.done{color:#2E4036;background:#e5e7db;border-color:#cfd6c6}
+.chapters span.on{background:#2E4036;color:#F2F0E9;border-color:#2E4036}
+#stage{position:absolute;left:44px;right:44px;top:78px;bottom:150px;display:flex;align-items:center;justify-content:center}
+#caption{position:absolute;left:44px;right:44px;bottom:34px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:27px;font-weight:600;line-height:1.35;background:#fffdf7;border-radius:28px;padding:10px 40px;border:1px solid #e1e2d9;letter-spacing:-.01em}
+.w{color:#b6beb3}.w.said{color:#2E4036}
+#bar{position:absolute;left:0;right:0;bottom:0;height:8px;background:#e1e3d9}#fill{height:100%;background:#CC5833}
+.katex{font-size:1em}.katex-display{margin:0!important}.fit{transform-origin:center center;display:flex;align-items:center;justify-content:center}.slot{height:124px;display:flex;align-items:center;justify-content:center}.cell.hidden{visibility:hidden}
+.reveal{will-change:opacity,transform}
+/* title */
+.title{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.title .kicker{font:600 16px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a33d20}
+.title h1{font-size:96px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.title h1 em{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:112px;letter-spacing:-.03em}
+.title .sub{font-size:26px;color:#536157}
+.curve{position:absolute;inset:auto 0 -10px 0;opacity:.18}
+/* lines */
+.lines{display:flex;flex-direction:column;align-items:center;gap:22px;font-size:46px}
+.lines h2{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-bottom:8px}
+.lines .line{display:flex;align-items:center;gap:18px;padding:6px 18px;border-radius:20px}
+.lines .line.big{font-size:56px}
+.lines .line.box{background:#fffdf7;border:2px solid #2E4036;font-size:36px;padding:18px 28px}
+.lines .line.glow{background:#2E4036;color:#F2F0E9}
+/* moves */
+.moves{display:flex;flex-direction:column;align-items:center;gap:26px}
+.cards{display:flex;gap:18px}
+.card{width:240px;height:250px;background:#fffdf7;border:1px solid #e1e2d9;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative}
+.card .n{width:58px;height:58px;border-radius:50%;background:#2E4036;color:#F2F0E9;display:flex;align-items:center;justify-content:center;font:700 24px 'IBM Plex Mono',monospace}
+.card .name{font-size:32px;font-weight:800;letter-spacing:-.03em}
+.card .name b{color:#CC5833}
+.card .d{font-size:17px;color:#6b756d;text-align:center;padding:0 18px;line-height:1.4}
+.card .mn{position:absolute;bottom:-20px;background:#CC5833;color:#fff;font-weight:700;font-size:20px;padding:6px 16px;border-radius:20px}
+.repeat{font:600 18px 'IBM Plex Mono',monospace;color:#a33d20;letter-spacing:.08em}
+/* long division */
+.ld-wrap{display:flex;gap:40px;align-items:center;width:100%;justify-content:center}
+.ld-main{display:flex;flex-direction:column;align-items:center;gap:16px}
+.problem{font-size:30px;background:#fffdf7;border:1px solid #e1e2d9;border-radius:20px;padding:10px 24px}
+.ld{display:grid;align-items:center;font-size:34px}
+.cell{position:relative;padding:3px 14px;text-align:right;white-space:nowrap;border-radius:12px;min-height:46px;display:flex;align-items:center;justify-content:flex-end}
+.cell.divisor{border-right:3px solid #2E4036;border-bottom-right-radius:20px;padding-right:16px;margin-right:4px}
+.cell.top{border-top:3px solid #2E4036;border-radius:0}
+.cell.ph{color:#9aa69c}
+.cell.q{color:#a33d20;font-weight:600}
+.cell.prod{color:#5d6d61;border-bottom:2.5px solid #879783;border-radius:0}
+.cell .b{position:absolute;right:14px}.cell.prod .b{color:#CC5833}.cell.divisor .b{right:16px}
+.cell.after.brought{color:#2E4036}
+.cell.hl{background:#f6d8ca;box-shadow:0 0 0 3px #CC5833 inset}
+.cell.prod.hl{border-radius:12px}
+.note{font-size:34px;background:#2E4036;color:#F2F0E9;border-radius:22px;padding:12px 26px;min-height:64px}
+.answer{display:flex;align-items:center;gap:14px;font-size:40px;background:#2E4036;color:#F2F0E9;border-radius:26px;padding:16px 32px}
+.answer .lbl{font:600 14px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#edb096}
+.cheer{font-size:30px;font-weight:800;color:#CC5833}
+.tracker{display:flex;flex-direction:column;gap:12px}
+.tracker div{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;padding:12px 22px;border-radius:20px;background:#fffdf7;border:1px solid #e1e2d9;color:#9aa69c;width:250px}
+.tracker div span{font:600 16px 'IBM Plex Mono',monospace}
+.tracker div.on{background:#CC5833;border-color:#CC5833;color:#fff}
+/* try */
+.try{display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+.try .big{font-size:64px;font-weight:800;letter-spacing:-.04em}
+.try .big em{font-family:'Cormorant Garamond',serif;font-weight:500;color:#CC5833}
+.try .prob{font-size:50px;background:#fffdf7;border:2px solid #2E4036;border-radius:28px;padding:20px 36px}
+.try .hint{display:flex;gap:10px}
+.try .hint span{font:600 15px 'IBM Plex Mono',monospace;padding:8px 14px;border-radius:16px;background:#e5e7db}
+.timer{position:relative;width:120px;height:120px}
+.timer svg{width:120px;height:120px;transform:rotate(-90deg)}
+.timer .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 42px 'IBM Plex Mono',monospace}
+.timer small{display:block}
+.pause{font-size:18px;color:#6b756d}
+/* recap */
+.recap{display:flex;flex-direction:column;gap:16px;width:900px}
+.recap h2{font-size:44px;font-weight:800;letter-spacing:-.04em;margin-bottom:6px}
+.recap h2 em{font-family:'Cormorant Garamond',serif;font-weight:500;color:#CC5833}
+.item{display:flex;align-items:center;gap:18px;background:#fffdf7;border:1px solid #e1e2d9;border-radius:22px;padding:16px 24px;font-size:26px;font-weight:600}
+.item .ck{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#CC5833;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.item .katex{font-size:1.15em}
+/* synthetic division */
+.syn{display:grid;align-items:center;font-size:38px}
+.syn .cell{justify-content:center;padding:6px 18px;min-height:58px}
+.cell.k{border:3px solid #2E4036;border-radius:14px;margin-right:18px;font-weight:600}
+.cell.sprod{color:#CC5833}
+.cell.res{border-top:3px solid #2E4036;border-radius:0;font-weight:700}
+.cell.res.rem{box-shadow:0 0 0 3px #CC5833 inset;border-radius:14px;background:#fbe3d8}
+/* graph */
+.graph-wrap{display:flex;gap:36px;align-items:center}
+.graph svg{display:block;background:#fffdf7;border-radius:24px;border:1px solid #e1e2d9}
+.gg{stroke:#e6e8df;stroke-width:1}.ga{stroke:#2E4036;stroke-width:2}
+.gt{font:500 13px 'IBM Plex Mono',monospace;fill:#7b867d;text-anchor:middle}.gty{text-anchor:end}
+.gcurve{fill:none;stroke:#2E4036;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.gcurve2{stroke:#CC5833}.gdiag{stroke:#8a948c;stroke-width:2.5;stroke-dasharray:8 7}
+.gz{fill:#CC5833}.gd{fill:#fffdf7;stroke:#2E4036;stroke-width:3.5}.gh{fill:#CC583330;stroke:#CC5833;stroke-width:3.5}
+.gl{font:700 17px 'Plus Jakarta Sans',sans-serif;fill:#a33d20;text-anchor:middle;paint-order:stroke;stroke:#fffdf7;stroke-width:5px}
+.graph-side{display:flex;flex-direction:column;gap:14px;max-width:440px;font-size:30px}
+.gs{font-size:28px;background:#fffdf7;border:1px solid #e1e2d9;border-radius:18px;padding:10px 20px;font-weight:600}
+.gs.strong{background:#2E4036;color:#F2F0E9;border-color:#2E4036}
+/* conic */
+.cdash{stroke:#8a948c;stroke-width:2.5;stroke-dasharray:9 7}.caxis{stroke:#CC5833;stroke-width:2;stroke-dasharray:3 7}
+.cbox{fill:none;stroke:#aab3a6;stroke-width:2;stroke-dasharray:5 6}
+.ccenter{fill:#2E4036}.cvert{fill:#CC5833}.ccov{fill:#fffdf7;stroke:#2E4036;stroke-width:3}.cfocus{fill:#fffdf7;stroke:#CC5833;stroke-width:4}.cpt{fill:#2E4036}
+.pshade{fill:#CC583326}.pdash{stroke-dasharray:14 10}
+.pdot.closed,.pdot.key{fill:#2E4036}.pdot.open{fill:#fffdf7;stroke:#2E4036;stroke-width:3.5}.pdot.vertex{fill:#CC5833}.pdot.sol{fill:#fffdf7;stroke:#CC5833;stroke-width:4.5}
+/* sort */
+.sf{display:flex;flex-direction:column;align-items:center;gap:26px}
+.sf-rule{font:600 18px 'IBM Plex Mono',monospace;color:#a33d20;letter-spacing:.06em}
+.sf-row{display:flex;gap:18px}
+.sf-chip{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fffdf7;border:1px solid #e1e2d9;border-radius:22px;padding:16px 24px;font-size:40px;min-width:130px}
+.sf-deg{font:600 14px 'IBM Plex Mono',monospace;color:#a33d20}
+.sf-slot{width:150px;height:96px;border:3px dashed #b9c4b0;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.sf-in{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:19px;background:#fffdf7;outline:3px solid #2E4036}
+.sf-result{font-size:30px;background:#2E4036;color:#F2F0E9;border-radius:20px;padding:12px 26px}
+/* table */
+.table{display:flex;flex-direction:column;align-items:center;gap:16px}
+.table h2{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.tgrid{display:grid;grid-template-columns:auto auto;gap:10px 14px}
+.tl,.tr{background:#fffdf7;border:1px solid #e1e2d9;border-radius:16px;padding:10px 22px;font-size:26px;font-weight:600}
+.tl{text-align:center;font-family:'IBM Plex Mono',monospace;color:#a33d20;min-width:120px}
+.tr{min-width:360px}
+.texample{font-size:28px;background:#2E4036;color:#F2F0E9;border-radius:18px;padding:12px 24px}
+/* cards */
+.cards-title{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.card.wide{width:auto;min-width:300px;height:auto;padding:26px 30px;gap:14px}
+.card.dark{background:#2E4036;color:#F2F0E9;border-color:#2E4036}.card.dark .d{color:#c9d4c3}
+.ctex{font-size:42px}.card.wide .d{font-size:22px;color:inherit;opacity:.85}.card.wide .name{font-size:36px}
+.chips{display:flex;gap:12px}.chips span{font-size:22px;font-weight:700;background:#CC5833;color:#fff;border-radius:18px;padding:8px 18px}
+/* function machine */
+.machine-wrap{display:flex;flex-direction:column;align-items:center;gap:30px}
+.machine{display:flex;align-items:center;gap:12px}
+.mbox{display:grid;place-items:center;min-width:110px;min-height:84px;padding:14px 22px;border-radius:22px;background:#fffdf7;border:1px solid #d5dacd;font-size:30px}
+.mbox .mv{grid-area:1/1;white-space:nowrap}
+.mbox.fn{background:#2E4036;color:#F2F0E9;border-color:#2E4036}
+.mbox.hl{outline:4px solid #CC5833;outline-offset:3px}
+.marrow{font-size:34px;color:#879783}
+.mline{font-size:38px}
+/* chemistry: shared side panel */
+.chem-wrap{display:flex;gap:40px;align-items:center;justify-content:center}
+.chem-side{display:flex;flex-direction:column;gap:14px;max-width:340px;font-size:26px}
+.chem-side .gs{font-size:25px}
+.chem-col{display:flex;flex-direction:column;align-items:center;gap:22px}
+.chem-title{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.chem-note{font-size:34px;font-weight:600;background:#fffdf7;border:1px solid #e1e2d9;border-radius:20px;padding:10px 24px}
+.chem-note.strong{background:#2E4036;color:#F2F0E9;border-color:#2E4036}
+/* periodic table */
+.pt-cell{fill:#ecebe3}.pt-sym{font:600 15px 'Plus Jakarta Sans',sans-serif;fill:#8a948c;text-anchor:middle}
+.pt-hl-sym{font:700 16px 'Plus Jakarta Sans',sans-serif;text-anchor:middle}
+.pt-label{font:700 26px 'Plus Jakarta Sans',sans-serif;fill:#a33d20;text-anchor:middle}
+.pt-ring{fill:none;stroke:#2E4036;stroke-width:4}
+.pt-arrow{stroke:#CC5833;stroke-width:7;fill:none}
+.pt-arrow-label{font:700 20px 'Plus Jakarta Sans',sans-serif;fill:#a33d20}
+/* orbital boxes */
+.orb-row{display:flex;gap:30px;align-items:flex-end;flex-wrap:nowrap}
+.orb-sub{display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:14px;padding:6px}
+.orb-sub.hl{background:#f6d8ca;box-shadow:0 0 0 3px #CC5833 inset}
+.orb-boxes{display:flex}
+.orb-box{width:72px;height:80px;border:3px solid #2E4036;margin-left:-3px;background:#fffdf7;display:flex;align-items:center;justify-content:center;gap:2px;font-size:44px;font-weight:700}
+.orb-box:first-child{margin-left:0}
+.orb-box.bad{background:#fbe3d8;border-color:#CC5833}
+.orb-lbl{font:600 24px 'IBM Plex Mono',monospace;color:#6b756d}
+.orb-config{font-size:46px}
+/* waves */
+.waves{display:flex;flex-direction:column;gap:18px}
+.wave-row{display:flex;align-items:center;gap:26px}
+.wave-lbl{width:250px;text-align:right;font-size:26px;font-weight:700}
+.wave-lbl small{display:block;font:500 17px 'IBM Plex Mono',monospace;color:#6b756d;margin-top:4px}
+.wave-svg path.wv{fill:none;stroke-width:5;stroke-linecap:round}
+.wave-mark{stroke:#2E4036;stroke-width:3;fill:none}.wave-mark-t{font:700 24px 'Plus Jakarta Sans',sans-serif;fill:#2E4036;text-anchor:middle}
+/* spectrum */
+.spec{display:flex;flex-direction:column;align-items:center;gap:20px}
+.spec-row{display:flex;gap:6px}
+.spec-seg{width:150px;height:96px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;text-align:center;line-height:1.15}
+.spec-arrow{display:flex;align-items:center;gap:16px;font-size:24px;font-weight:700;width:1080px}
+.spec-arrow .bar{flex:1;height:6px;background:#CC5833;border-radius:3px;position:relative}
+.spec-arrow .bar.r::after{content:'';position:absolute;right:-4px;top:-9px;border-left:18px solid #CC5833;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.spec-arrow .bar.l::before{content:'';position:absolute;left:-4px;top:-9px;border-right:18px solid #CC5833;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.spec-arrow span{width:270px}
+.spec-arrow span.end{text-align:right}
+/* bohr */
+.bohr-ring{fill:none;stroke:#b6beb3;stroke-width:2}.bohr-n{font:500 15px 'IBM Plex Mono',monospace;fill:#8a948c}
+.bohr-box{fill:#151815}.bohr-nm{font:600 16px 'IBM Plex Mono',monospace;fill:#2E4036;text-anchor:middle}
+/* circles */
+.circ{display:flex;gap:50px;align-items:center;justify-content:center}
+.circ-item{display:flex;flex-direction:column;align-items:center;gap:12px}
+.circ-ball{border-radius:50%;border:3px solid #2E4036;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px}
+.circ-sub{font:600 18px 'IBM Plex Mono',monospace;color:#6b756d}
+/* element tile */
+.tile{width:300px;height:360px;background:#fffdf7;border:4px solid #2E4036;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.curve-box{background:#fffdf7;border:1px solid #e1e2d9;border-radius:26px;padding:12px 18px}
+.phase-curve{display:block}
+.tile .tz{font:700 44px 'IBM Plex Mono',monospace}.tile .ts{font-size:120px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.tile .tn{font-size:30px;font-weight:600}.tile .tm{font:600 28px 'IBM Plex Mono',monospace;color:#536157}
+.tile .on{color:#CC5833}
+/* history */
+.hchain{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hchain-row{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hchain-arrow{font-size:30px;font-weight:800;color:#B5482A;line-height:1}
+.hchain-box{font-size:28px;font-weight:700;background:#fffdf7;border:3px solid #24303F;border-radius:18px;padding:10px 26px;text-align:center}
+.hchain-box.last{background:#24303F;color:#F2F0E9}
+</style>
+</head>
+<body>
+<div id="frame">
+  <header><div class="tag" id="tag"></div><div class="chapters" id="chapters"></div></header>
+  <div id="stage"></div>
+  <div id="caption"></div>
+  <div id="bar"><div id="fill"></div></div>
+</div>
+<script>
+const MOVES = [['Divide', 'first term ÷ first term'], ['Multiply', 'answer × divisor'], ['Subtract', 'change signs, then add'], ['Bring down', 'the next term']]
+const MNEMONIC = ['Dad', 'Mom', 'Sister', 'Brother']
+const SYN_STEPS = ['Bring down', 'Multiply', 'Add']
+let D, total, cur = -1, items = [], hls = [], flips = [], versions = [], draws = [], sentences = [], timer = null, chapterEls = []
+const $ = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e }
+const tex = (s, display = false) => katex.renderToString((display ? '\\displaystyle ' : '') + s, { throwOnError: false })
+const clamp = x => Math.max(0, Math.min(1, x))
+const ease = x => 1 - Math.pow(1 - x, 3)
+
+window.setup = data => {
+  D = data
+  total = D.scenes.reduce((a, s) => a + s.dur, 0)
+  document.getElementById('tag').textContent = D.tag
+  const ch = document.getElementById('chapters')
+  chapterEls = D.chapters.map(c => { const e = $('span', '', c); ch.appendChild(e); return e })
+  // cumulative reveals per layout: which keys were revealed before each scene
+  const seen = {}
+  D.scenes.forEach(s => {
+    const v = s.view
+    if (!['longdiv', 'synth', 'graph', 'conic', 'plane'].includes(v.kind)) return
+    seen[v.layout] ??= new Set()
+    s.prevKeys = [...seen[v.layout]]
+    ;(v.reveal ?? []).forEach(([k]) => seen[v.layout].add(k))
+  })
+  return total
+}
+
+function mark(s, m) { return m == null || m === 0 ? 0 : m < 0 ? m : s.marks[m] ?? 0 }
+function reveal(el, at, opts = {}) { el.classList.add('reveal'); items.push({ el, at, ...opts }); return el }
+
+function build(s) {
+  const outer = document.getElementById('stage')
+  outer.innerHTML = ''
+  const stage = $('div', 'fit')
+  outer.append(stage)
+  items = []; hls = []; flips = []; versions = []; draws = []; timer = null
+  const v = s.view
+  if (v.kind === 'title') {
+    const w = $('div', 'title')
+    w.append($('div', 'kicker', v.kicker), $('h1', '', `${v.title}<em>${v.em}</em>`), $('div', 'sub', v.sub))
+    reveal(w, 0)
+    stage.append(w)
+  } else if (v.kind === 'lines') {
+    const w = $('div', 'lines')
+    if (v.title) w.append(reveal($('h2', '', v.title), 0))
+    for (const l of v.lines) {
+      const row = $('div', `line${l.big ? ' big' : ''}${l.box ? ' box' : ''}${l.glow ? ' glow' : ''}`)
+      if (l.parts) l.parts.forEach(p => row.append(reveal($('span', '', p.text ? inl(p.text) : tex(p.tex, true)), mark(s, p.at))))
+      else if (l.text) { row.innerHTML = inl(l.text); reveal(row, mark(s, l.at)) }
+      else { row.innerHTML = tex(l.tex, true); reveal(row, mark(s, l.at)) }
+      w.append(row)
+    }
+    stage.append(w)
+  } else if (v.kind === 'moves') {
+    const w = $('div', 'moves'), cards = $('div', 'cards')
+    MOVES.forEach(([name, d], i) => {
+      const c = $('div', 'card')
+      c.append($('div', 'n', i + 1), $('div', 'name', name), $('div', 'd', d))
+      if (v.mnemonicAt) c.append(reveal($('div', 'mn', MNEMONIC[i]), mark(s, v.mnemonicAt) + i * 0.32))
+      cards.append(v.at ? reveal(c, mark(s, v.at[i])) : c)
+    })
+    w.append(cards)
+    if (v.repeatAt) w.append(reveal($('div', 'repeat', '↻  REPEAT UNTIL YOU CAN’T DIVIDE'), mark(s, v.repeatAt)))
+    stage.append(w)
+  } else if (v.kind === 'longdiv' || v.kind === 'synth') {
+    const L = D.layouts[v.layout]
+    const wrap = $('div', 'ld-wrap'), main = $('div', 'ld-main')
+    main.append($('div', 'problem', tex(L.problem)))
+    const grid = $('div', v.kind === 'synth' ? 'syn' : 'ld')
+    grid.style.gridTemplateColumns = `auto repeat(${L.cols - 1}, auto)`
+    const prev = new Set(s.prevKeys), now = Object.fromEntries((v.reveal ?? []).map(([k, m]) => [k, mark(s, m)]))
+    for (const c of L.cells) {
+      const shownAt = prev.has(c.key) ? -9 : c.key in now ? now[c.key] : null
+      const el = $('div', `cell ${c.cls}`, `<span class="a">${tex(c.tex)}</span>`)
+      el.style.gridRow = c.row; el.style.gridColumn = c.col
+      grid.append(el)
+      if (shownAt == null || (v.problemOnly && !('setup' in now))) { el.classList.add('hidden'); continue }
+      reveal(el, shownAt)
+      if (c.tex2) {
+        const flipAt = prev.has(c.key2) ? -9 : c.key2 in now ? now[c.key2] : null
+        if (flipAt != null) { const b = $('span', 'b', tex(c.tex2)); el.append(b); flips.push({ a: el.querySelector('.a'), b, at: flipAt }) }
+      }
+      for (const [id, m] of v.hl ?? []) {
+        if (id === c.id) hls.push({ el, at: mark(s, m) })
+        if (id === 'divLead' && c.id === 'div') { const b = $('span', 'b', tex(c.texLead)); el.append(b); flips.push({ a: el.querySelector('.a'), b, at: mark(s, m) }) }
+      }
+    }
+    main.append(grid)
+    const slot = $('div', 'slot')
+    if (v.note) slot.append(reveal($('div', 'note', tex(v.note.tex)), mark(s, v.note.at)))
+    if (v.answer) {
+      const a = $('div', 'answer'); a.append($('span', 'lbl', 'ANSWER'))
+      v.answer.forEach(p => a.append(reveal($('span', '', tex(p.tex)), mark(s, p.at))))
+      slot.append(reveal(a, mark(s, v.answer[0].at) - 0.05))
+    }
+    main.append(slot)
+    wrap.append(main)
+    const steps = v.kind === 'synth' ? SYN_STEPS : MOVES.map(m => m[0])
+    const tr = $('div', 'tracker')
+    const trEls = steps.map((name, i) => { const d = $('div', i === s.move ? 'on' : '', `<span>${i + 1}</span>${name}`); tr.append(d); return d })
+    ;(v.track ?? []).forEach(([idx, m], j) => { const nxt = v.track[j + 1]; hls.push({ el: trEls[idx], at: mark(s, m), until: nxt ? mark(s, nxt[1]) : 1e9, cls: 'on' }) })
+    wrap.append(tr)
+    stage.append(wrap)
+  } else if (v.kind === 'graph') {
+    const L = D.layouts[v.layout], [x0, x1, y0, y1] = L.win
+    const W = 520, H = 400, pad = 26
+    const sx = x => pad + (x - x0) / (x1 - x0) * (W - 2 * pad), sy = y => H - pad - (y - y0) / (y1 - y0) * (H - 2 * pad)
+    const step = v => { const r = v / 8; return r <= 0.25 ? 0.25 : r <= 0.5 ? 0.5 : r <= 1 ? 1 : r <= 2 ? 2 : 4 }
+    const gx = step(x1 - x0), gy = step(y1 - y0)
+    let grid = ''
+    for (let x = Math.ceil(x0 / gx) * gx; x <= x1 + 1e-9; x += gx) grid += `<line x1="${sx(x)}" x2="${sx(x)}" y1="${pad}" y2="${H - pad}" class="gg"/>${Math.abs(x) > 1e-9 && Math.abs(Math.round(x / gx)) % 2 === 0 ? `<text x="${sx(x)}" y="${sy(0) + 18}" class="gt">${+x.toFixed(2)}</text>` : ''}`
+    for (let y = Math.ceil(y0 / gy) * gy; y <= y1 + 1e-9; y += gy) grid += `<line y1="${sy(y)}" y2="${sy(y)}" x1="${pad}" x2="${W - pad}" class="gg"/>${Math.abs(y) > 1e-9 && Math.abs(Math.round(y / gy)) % 2 === 0 ? `<text x="${sx(0) - 7}" y="${sy(y) + 5}" class="gt gty">${+y.toFixed(2)}</text>` : ''}`
+    const path = 'M' + L.pts.map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join('L')
+    const svg = $('div', 'graph', `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><clipPath id="gc"><rect x="${pad}" y="${pad}" width="${W - 2 * pad}" height="${H - 2 * pad}"/></clipPath></defs>${grid}<line x1="${pad}" x2="${W - pad}" y1="${sy(0)}" y2="${sy(0)}" class="ga"/><line y1="${pad}" y2="${H - pad}" x1="${sx(0)}" x2="${sx(0)}" class="ga"/><path d="${path}" class="gcurve" clip-path="url(#gc)" pathLength="1000"/></svg>`)
+    const svgEl = svg.querySelector('svg'), ns = 'http://www.w3.org/2000/svg'
+    const add = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svgEl.append(e); return e }
+    const prev = new Set(s.prevKeys), now = Object.fromEntries((v.reveal ?? []).map(([k, m]) => [k, mark(s, m)]))
+    const when = k => prev.has(k) ? -9 : k in now ? now[k] : null
+    const curveAt = when('curve')
+    if (curveAt == null) svgEl.querySelector('.gcurve').style.display = 'none'
+    else draws.push({ el: svgEl.querySelector('.gcurve'), at: curveAt })
+    for (const z of L.zeros) { const at = when(`zero${z}`) ?? when('zeros'); if (at != null) reveal(add('circle', { cx: sx(z), cy: sy(0), r: 7, class: 'gz' }), at) }
+    for (const [x, m] of v.hl ?? []) reveal(add('circle', { cx: sx(x), cy: sy(0), r: 17, class: 'gh' }), mark(s, m))
+    if (L.diag) { const at = when('diag'); const e = add('line', { x1: sx(Math.max(x0, y0)), y1: sy(Math.max(x0, y0)), x2: sx(Math.min(x1, y1)), y2: sy(Math.min(x1, y1)), class: 'gdiag', 'clip-path': 'url(#gc)' }); if (at == null) e.style.display = 'none'; else reveal(e, at) }
+    for (const c of L.curves ?? []) { const at = when(c.key); const e = add('path', { d: c.segs.map(sg => 'M' + sg.map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join('L')).join(''), class: 'gcurve gcurve2', 'clip-path': 'url(#gc)', pathLength: 1000 }); if (at == null) e.style.display = 'none'; else draws.push({ el: e, at }) }
+    for (const d of v.dots ?? []) reveal(add('circle', { cx: sx(d.x), cy: sy(d.y), r: 7, class: 'gd' }), mark(s, d.at))
+    for (const lb of v.labels ?? []) { const e = add('text', { x: sx(lb.x), y: sy(lb.y), class: 'gl' }); e.textContent = lb.text; reveal(e, mark(s, lb.at)) }
+    const side = $('div', 'graph-side')
+    side.append($('div', 'problem', tex(v.title ?? `y = ${L.tex}`)))
+    for (const l of v.side ?? []) side.append(reveal($('div', `gs${l.strong ? ' strong' : ''}`, l.tex ? tex(l.tex) : l.text), mark(s, l.at)))
+    const wrap = $('div', 'graph-wrap'); wrap.append(svg, side)
+    stage.append(wrap)
+  } else if (v.kind === 'conic') {
+    // Square graph so circles stay round. Features appear on their reveal markers.
+    const L = D.layouts[v.layout], [x0, x1, y0, y1] = L.win
+    const W = 460, pad = 22
+    const sx = x => pad + (x - x0) / (x1 - x0) * (W - 2 * pad), sy = y => W - pad - (y - y0) / (y1 - y0) * (W - 2 * pad)
+    const span = x1 - x0, g = span > 30 ? 4 : span > 14 ? 2 : 1
+    let grid = ''
+    for (let x = Math.ceil(x0 / g) * g; x <= x1 + 1e-9; x += g) grid += `<line x1="${sx(x)}" x2="${sx(x)}" y1="${pad}" y2="${W - pad}" class="gg"/>${x !== 0 && Math.round(x / g) % 2 === 0 ? `<text x="${sx(x)}" y="${Math.min(Math.max(sy(0) + 18, pad + 14), W - pad - 4)}" class="gt">${x}</text>` : ''}`
+    for (let y = Math.ceil(y0 / g) * g; y <= y1 + 1e-9; y += g) grid += `<line y1="${sy(y)}" y2="${sy(y)}" x1="${pad}" x2="${W - pad}" class="gg"/>${y !== 0 && Math.round(y / g) % 2 === 0 ? `<text x="${Math.min(Math.max(sx(0) - 7, pad + 22), W - pad)}" y="${sy(y) + 5}" class="gt gty">${y}</text>` : ''}`
+    const axes = `${y0 <= 0 && y1 >= 0 ? `<line x1="${pad}" x2="${W - pad}" y1="${sy(0)}" y2="${sy(0)}" class="ga"/>` : ''}${x0 <= 0 && x1 >= 0 ? `<line y1="${pad}" y2="${W - pad}" x1="${sx(0)}" x2="${sx(0)}" class="ga"/>` : ''}`
+    const svg = $('div', 'graph', `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}"><defs><clipPath id="cc"><rect x="${pad}" y="${pad}" width="${W - 2 * pad}" height="${W - 2 * pad}"/></clipPath></defs>${grid}${axes}</svg>`)
+    const svgEl = svg.querySelector('svg'), ns = 'http://www.w3.org/2000/svg'
+    const add = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svgEl.append(e); return e }
+    const prev = new Set(s.prevKeys), now = Object.fromEntries((v.reveal ?? []).map(([k, m]) => [k, mark(s, m)]))
+    const when = k => prev.has(k) ? -9 : k in now ? now[k] : null
+    const show = (k, el) => { const at = when(k); if (at == null) el.style.display = 'none'; else reveal(el, at); return el }
+    const seg = ([a, b], cls) => add('line', { x1: sx(a[0]), y1: sy(a[1]), x2: sx(b[0]), y2: sy(b[1]), class: cls, 'clip-path': 'url(#cc)' })
+    if (L.box) { const [bx0, by0, bx1, by1] = L.box; show('box', add('rect', { x: sx(bx0), y: sy(by1), width: sx(bx1) - sx(bx0), height: sy(by0) - sy(by1), class: 'cbox' })) }
+    for (const [key, cls] of [['asymptotes', 'cdash'], ['directrix', 'cdash'], ['axis', 'caxis']]) {
+      const ls = L.lines?.[key]
+      if (!ls) continue
+      const grp = document.createElementNS(ns, 'g'); svgEl.append(grp)
+      ls.forEach(l => { const e = seg(l, cls); grp.append(e) })
+      show(key, grp)
+    }
+    const curve = add('path', { d: L.segs.map(sg => 'M' + sg.map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join('L')).join(''), class: 'gcurve', 'clip-path': 'url(#cc)', pathLength: 1000 })
+    const cAt = when('curve'); if (cAt == null) curve.style.display = 'none'; else draws.push({ el: curve, at: cAt })
+    const dotSet = (key, list, cls, r) => {
+      if (!list) return
+      const grp = document.createElementNS(ns, 'g'); svgEl.append(grp)
+      for (const [x, y] of list) { const e = document.createElementNS(ns, 'circle'); e.setAttribute('cx', sx(x)); e.setAttribute('cy', sy(y)); e.setAttribute('r', r); e.setAttribute('class', cls); grp.append(e) }
+      show(key, grp)
+    }
+    dotSet('points', L.pts.points, 'cpt', 6)
+    dotSet('coVertices', L.pts.coVertices, 'ccov', 7)
+    dotSet('vertices', L.pts.vertices, 'cvert', 9)
+    dotSet('foci', L.pts.foci, 'cfocus', 9)
+    dotSet('focus', L.pts.focus, 'cfocus', 9)
+    dotSet('center', [L.pts.center], L.kind === 'parabola' ? 'cvert' : 'ccenter', 8)
+    for (const d of v.dots ?? []) reveal(add('circle', { cx: sx(d.x), cy: sy(d.y), r: 7, class: 'gd' }), mark(s, d.at))
+    for (const lb of v.labels ?? []) { const e = add('text', { x: sx(lb.x), y: sy(lb.y), class: 'gl' }); e.textContent = lb.text; reveal(e, mark(s, lb.at)) }
+    const side = $('div', 'graph-side')
+    side.append($('div', 'problem', tex(v.title ?? L.tex)))
+    for (const l of v.side ?? []) side.append(reveal($('div', `gs${l.strong ? ' strong' : ''}`, l.tex ? tex(l.tex) : l.text), mark(s, l.at)))
+    const wrap = $('div', 'graph-wrap'); wrap.append(svg, side)
+    stage.append(wrap)
+  } else if (v.kind === 'plane') {
+    // Square coordinate plane; each item appears on its reveal key (cumulative across scenes).
+    const L = D.layouts[v.layout], [x0, x1, y0, y1] = L.win
+    const W = 460, pad = 22
+    const sx = x => pad + (x - x0) / (x1 - x0) * (W - 2 * pad), sy = y => W - pad - (y - y0) / (y1 - y0) * (W - 2 * pad)
+    const span = Math.max(x1 - x0, y1 - y0), g = span > 40 ? 5 : span > 24 ? 4 : span > 14 ? 2 : 1, lab = g === 1 ? 2 : g
+    let grid = ''
+    for (let x = Math.ceil(x0 / g) * g; x <= x1 + 1e-9; x += g) grid += `<line x1="${sx(x)}" x2="${sx(x)}" y1="${pad}" y2="${W - pad}" class="gg"/>${x !== 0 && x % lab === 0 ? `<text x="${sx(x)}" y="${Math.min(Math.max(sy(0) + 18, pad + 14), W - pad - 4)}" class="gt">${x}</text>` : ''}`
+    for (let y = Math.ceil(y0 / g) * g; y <= y1 + 1e-9; y += g) grid += `<line y1="${sy(y)}" y2="${sy(y)}" x1="${pad}" x2="${W - pad}" class="gg"/>${y !== 0 && y % lab === 0 ? `<text x="${Math.min(Math.max(sx(0) - 7, pad + 22), W - pad)}" y="${sy(y) + 5}" class="gt gty">${y}</text>` : ''}`
+    const axes = `${y0 <= 0 && y1 >= 0 ? `<line x1="${pad}" x2="${W - pad}" y1="${sy(0)}" y2="${sy(0)}" class="ga"/>` : ''}${x0 <= 0 && x1 >= 0 ? `<line y1="${pad}" y2="${W - pad}" x1="${sx(0)}" x2="${sx(0)}" class="ga"/>` : ''}`
+    const svg = $('div', 'graph', `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}"><defs><clipPath id="pc"><rect x="${pad}" y="${pad}" width="${W - 2 * pad}" height="${W - 2 * pad}"/></clipPath></defs><g class="pshades"></g>${grid}${axes}</svg>`)
+    const svgEl = svg.querySelector('svg'), ns = 'http://www.w3.org/2000/svg'
+    const add = (tag, attrs, parent = svgEl) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e }
+    const prev = new Set(s.prevKeys), now = Object.fromEntries((v.reveal ?? []).map(([k, m]) => [k, mark(s, m)]))
+    const when = k => prev.has(k) ? -9 : k in now ? now[k] : null
+    const pathOf = segs => segs.map(sg => 'M' + sg.map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join('L')).join('')
+    const order = it => ({ shade: 0, axis: 1, vline: 2, fn: 2, dots: 3 })[it.kind]
+    for (const it of [...L.items].sort((a, b) => order(a) - order(b))) {
+      const at = when(it.key)
+      let el
+      if (it.kind === 'shade') el = add('path', { d: 'M' + it.poly.map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join('L') + 'Z', class: 'pshade', 'clip-path': 'url(#pc)' }, svgEl.querySelector('.pshades'))
+      else if (it.kind === 'axis') el = add('line', { x1: sx(it.x), x2: sx(it.x), y1: pad, y2: W - pad, class: 'caxis' })
+      else if (it.kind === 'vline') el = add('line', { x1: sx(it.x), x2: sx(it.x), y1: pad, y2: W - pad, class: `gcurve${it.alt ? ' gcurve2' : ''}${it.dashed ? ' pdash' : ''}`, 'clip-path': 'url(#pc)' })
+      else if (it.kind === 'fn') {
+        el = add('path', { d: pathOf(it.segs), class: `gcurve${it.alt ? ' gcurve2' : ''}${it.dashed ? ' pdash' : ''}`, 'clip-path': 'url(#pc)', ...(it.dashed ? {} : { pathLength: 1000 }) })
+        if (at == null) { el.style.display = 'none'; continue }
+        if (!it.dashed) { draws.push({ el, at }); continue }
+      } else if (it.kind === 'dots') {
+        el = document.createElementNS(ns, 'g'); svgEl.append(el)
+        for (const [x, y] of it.pts) {
+          add('circle', { cx: sx(x), cy: sy(y), r: it.style === 'open' || it.style === 'closed' ? 7.5 : 8, class: `pdot ${it.style ?? 'key'}` }, el)
+          if (it.labels) { const tx = add('text', { x: sx(x), y: sy(y) - 15, class: 'gl' }, el); tx.textContent = `(${+x.toFixed(3)}, ${+y.toFixed(3)})` }
+        }
+      }
+      if (at == null) el.style.display = 'none'; else reveal(el, at)
+    }
+    const side = $('div', 'graph-side')
+    side.append($('div', 'problem', tex(v.title ?? L.tex)))
+    for (const l of v.side ?? []) side.append(reveal($('div', `gs${l.strong ? ' strong' : ''}`, l.tex ? tex(l.tex) : l.text), mark(s, l.at)))
+    if (s.countdown) {
+      const t = $('div', 'timer', `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e1e3d9" stroke-width="10"/><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#CC5833" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num"></div>`)
+      timer = { el: t, ring: t.querySelector('.ring'), num: t.querySelector('.num') }
+      side.prepend($('div', 'gs strong', 'Your turn!'))
+      side.append(t)
+    }
+    const wrap = $('div', 'graph-wrap'); wrap.append(svg, side)
+    stage.append(wrap)
+  } else if (v.kind === 'sort') {
+    const w = $('div', 'sf')
+    if (v.ruleAt != null) w.append(reveal($('div', 'sf-rule', 'Highest degree first ↓'), mark(s, v.ruleAt)))
+    const row = $('div', 'sf-row')
+    const chips = v.terms.map(t => { const c = $('div', 'sf-chip', `${tex(t.tex)}<span class="sf-deg">degree ${t.deg}</span>`); row.append(c); return c })
+    const target = $('div', 'sf-row')
+    v.order.forEach((idx, slot) => {
+      const sl = $('div', 'sf-slot')
+      target.append(sl)
+      const m = v.fill?.[slot]
+      if (m == null) return
+      const inner = $('div', 'sf-in', tex(v.terms[idx].tex))
+      sl.append(inner)
+      const at = m === -9 ? -9 : mark(s, m)
+      reveal(inner, at)
+      versions.push({ spans: [chips[idx]], ats: [at], fade: true })
+    })
+    w.append(row, target)
+    if (v.result) w.append(reveal($('div', 'sf-result', tex(v.result.tex)), mark(s, v.result.at)))
+    stage.append(w)
+  } else if (v.kind === 'table') {
+    const w = $('div', 'table')
+    if (v.title) w.append($('h2', '', v.title))
+    const g = $('div', 'tgrid')
+    v.rows.forEach(r => {
+      const a = $('div', 'tl', r.tex ? tex(r.left) : r.left), b = $('div', 'tr', inl(r.right))
+      g.append(reveal(a, mark(s, r.at)), reveal(b, mark(s, r.at) + 0.1))
+    })
+    w.append(g)
+    if (v.example) w.append(reveal($('div', 'texample', tex(v.example.tex)), mark(s, v.example.at)))
+    stage.append(w)
+  } else if (v.kind === 'cards') {
+    const w = $('div', 'moves')
+    if (v.title) w.append($('h2', 'cards-title', v.title))
+    const cards = $('div', 'cards')
+    v.cards.forEach(c => {
+      const el = $('div', `card wide${c.dark ? ' dark' : ''}`)
+      if (c.head) el.append($('div', 'name', c.head))
+      if (c.tex) el.append($('div', 'ctex', tex(c.tex, true)))
+      if (c.text) el.append($('div', 'd', inl(c.text)))
+      cards.append(reveal(el, mark(s, c.at)))
+    })
+    w.append(cards)
+    if (v.chips) { const ch = $('div', 'chips'); v.chips.items.forEach((t, i) => ch.append(reveal($('span', '', t), mark(s, v.chips.at) + i * 0.3))); w.append(ch) }
+    stage.append(w)
+  } else if (v.kind === 'machine') {
+    const w = $('div', 'machine')
+    v.stages.forEach((st, i) => {
+      const box = $('div', `mbox${st.fn ? ' fn' : ''}`)
+      const spans = st.texs.map(t => { const sp = $('span', 'mv', tex(t)); box.append(sp); return sp })
+      versions.push({ spans, ats: st.ats.map(m => m === 0 ? 0 : mark(s, m)) })
+      for (const [a, b] of st.on ?? []) hls.push({ el: box, at: mark(s, a), until: b != null ? mark(s, b) : 1e9 })
+      w.append(reveal(box, st.at ? mark(s, st.at) : 0))
+      if (i < v.stages.length - 1) w.append(reveal($('span', 'marrow', '→'), st.at ? mark(s, st.at) : 0))
+    })
+    const out = $('div', 'machine-wrap'); out.append(w)
+    for (const l of v.lines ?? []) out.append(reveal($('div', 'mline', tex(l.tex, true)), mark(s, l.at)))
+    stage.append(out)
+  } else if (v.kind === 'try') {
+    const w = $('div', 'try')
+    w.append($('div', 'big', v.label ?? 'Your <em>turn.</em>'), $('div', 'prob', v.text ? inl(v.text) : tex(v.tex)))
+    const hint = $('div', 'hint'); (v.hint ?? MOVES.map(m => m[0])).forEach(n => hint.append($('span', '', inl(n)))); w.append(hint)
+    const t = $('div', 'timer', `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e1e3d9" stroke-width="10"/><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#CC5833" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num"></div>`)
+    timer = { el: t, ring: t.querySelector('.ring'), num: t.querySelector('.num') }
+    w.append(t, $('div', 'pause', 'Need more time? Pause the video.'))
+    reveal(w, 0)
+    stage.append(w)
+  } else if (v.kind === 'recap') {
+    const w = $('div', 'recap')
+    w.append($('h2', '', 'Quick <em>recap.</em>'))
+    v.items.forEach(it => {
+      const row = $('div', 'item', `<span class="ck">✓</span><span>${it.tex ? tex(it.tex) : inl(it.text)}</span>`)
+      w.append(reveal(row, mark(s, it.at)))
+    })
+    stage.append(w)
+  } else if (v.kind === 'ptable') {
+    stage.append(chemPtable(s, v))
+  } else if (v.kind === 'orbitals') {
+    stage.append(chemOrbitals(s, v))
+  } else if (v.kind === 'waves') {
+    stage.append(chemWaves(s, v))
+  } else if (v.kind === 'spectrum') {
+    stage.append(chemSpectrum(s, v))
+  } else if (v.kind === 'bohr') {
+    stage.append(chemBohr(s, v))
+  } else if (v.kind === 'circles') {
+    stage.append(chemCircles(s, v))
+  } else if (v.kind === 'histmap') {
+    stage.append(histMap(s, v))
+  } else if (v.kind === 'chain') {
+    stage.append(histChain(s, v))
+  } else if (v.kind === 'timeline') {
+    stage.append(histTimeline(s, v))
+  } else if (v.kind === 'models') {
+    stage.append(chemModels(s, v))
+  } else if (v.kind === 'tile') {
+    stage.append(chemTile(s, v))
+  } else if (v.kind === 'curve') {
+    stage.append(chemCurve(s, v))
+  }
+  // shrink the scene to fit the stage if needed
+  const sw = outer.clientWidth, sh = outer.clientHeight
+  const scale = Math.min(1, sw / stage.scrollWidth, sh / stage.scrollHeight)
+  stage.style.transform = scale < 1 ? `scale(${scale.toFixed(3)})` : ''
+  // caption sentences
+  sentences = []
+  let curS = []
+  s.words.forEach(w => { curS.push(w); if (/[.!?:]$/.test(w.w)) { sentences.push(curS); curS = [] } })
+  if (curS.length) sentences.push(curS)
+  chapterEls.forEach((e, i) => { e.className = i < s.ch ? 'done' : i === s.ch ? 'on' : '' })
+}
+
+// ---------- chemistry views ----------
+const inl = s => s == null ? '' : String(s).replace(/\$([^$]+)\$/g, (_, t) => tex(t))
+const NS = 'http://www.w3.org/2000/svg'
+function svgEl(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e }
+function sidePanel(s, list, cls = 'chem-side') {
+  const side = $('div', cls)
+  for (const l of list ?? []) {
+    const el = $('div', `gs${l.strong ? ' strong' : ''}`, inl(l.text))
+    if (l.color) { el.style.borderLeft = `14px solid ${l.color}` }
+    side.append(reveal(el, mark(s, l.at), { until: l.until != null ? mark(s, l.until) : undefined }))
+  }
+  return side
+}
+const at2 = (s, o) => ({ until: o.until != null ? mark(s, o.until) : undefined })
+function wrapWithSide(s, v, main) {
+  const col = $('div', 'chem-col')
+  if (v.title) col.append($('div', 'chem-title', inl(v.title)))
+  col.append(main)
+  for (const n of v.notes ?? []) col.append(reveal($('div', `chem-note${n.strong ? ' strong' : ''}`, inl(n.text)), mark(s, n.at), at2(s, n)))
+  if (s.countdown) {
+    const t = $('div', 'timer', `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e1e3d9" stroke-width="10"/><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="#CC5833" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="num"></div>`)
+    timer = { el: t, ring: t.querySelector('.ring'), num: t.querySelector('.num') }
+    const side = sidePanel(s, v.side); side.prepend($('div', 'gs strong', 'Your turn! Pause if you need more time.')); side.append(t)
+    const w = $('div', 'chem-wrap'); w.append(col, side); return w
+  }
+  if (!v.side?.length) return col
+  const w = $('div', 'chem-wrap'); w.append(col, sidePanel(s, v.side)); return w
+}
+
+function chemPtable(s, v) {
+  const L = D.layouts[v.layout]
+  const W = v.side?.length ? 44 : 50, H = v.side?.length ? 34 : 38, padL = v.arrows?.some(a => a.dir === 'up' || a.dir === 'down') ? 46 : 8, padT = v.labels?.length ? 30 : 6
+  const cells = L.cells.filter(c => !(v.skipF && c.block === 'f'))
+  const maxRow = Math.max(...cells.map(c => c.row))
+  const hasH = v.arrows?.some(a => a.dir === 'left' || a.dir === 'right')
+  const width = padL + 18 * W + 8, height = padT + maxRow * H + (hasH ? 70 : 8)
+  const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, width, height })
+  const pos = c => [padL + (c.col - 1) * W, padT + (c.row - 1) * H]
+  const byZ = Object.fromEntries(cells.map(c => [c.z, c]))
+  for (const c of cells) {
+    const [x, y] = pos(c)
+    svgEl('rect', { x: x + 1.5, y: y + 1.5, width: W - 3, height: H - 3, rx: 6, class: 'pt-cell' }, svg)
+    const t = svgEl('text', { x: x + W / 2, y: y + H / 2 + 5, class: 'pt-sym' }, svg); t.textContent = c.sym
+  }
+  for (const g of v.groups ?? []) {
+    const grp = svgEl('g', {}, svg)
+    for (const z of g.z) {
+      const c = byZ[z]; if (!c) continue
+      const [x, y] = pos(c)
+      svgEl('rect', { x: x + 1.5, y: y + 1.5, width: W - 3, height: H - 3, rx: 6, fill: g.color ?? '#CC5833' }, grp)
+      const t = svgEl('text', { x: x + W / 2, y: y + H / 2 + 5, class: 'pt-hl-sym', fill: g.textColor ?? (g.dark === false ? '#2E4036' : '#ffffff') }, grp); t.textContent = g.text?.[z] ?? c.sym
+    }
+    reveal(grp, mark(s, g.at), { ...at2(s, g), noMove: true })
+  }
+  for (const r of v.rings ?? []) {
+    const c = byZ[r.z]; const [x, y] = pos(c)
+    reveal(svgEl('rect', { x: x - 1, y: y - 1, width: W + 2, height: H + 2, rx: 8, class: 'pt-ring' }, svg), mark(s, r.at), { ...at2(s, r), noMove: true })
+  }
+  for (const l of v.labels ?? []) {
+    const t = svgEl('text', { x: padL + (l.col - 0.5) * W, y: padT + (l.row - 1) * H - 8, class: 'pt-label' }, svg); t.textContent = l.text
+    reveal(t, mark(s, l.at), { ...at2(s, l), noMove: true })
+  }
+  const bottom = padT + 7 * H
+  for (const a of v.arrows ?? []) {
+    const g = svgEl('g', {}, svg)
+    let d, tx, ty, anchor = 'middle'
+    if (a.dir === 'right') { d = `M${padL + 20},${bottom + 26} L${padL + 18 * W - 20},${bottom + 26}`; tx = padL + 9 * W; ty = bottom + 60 }
+    if (a.dir === 'left') { d = `M${padL + 18 * W - 20},${bottom + 26} L${padL + 20},${bottom + 26}`; tx = padL + 9 * W; ty = bottom + 60 }
+    if (a.dir === 'up') { d = `M22,${bottom - 6} L22,${padT + 8}` }
+    if (a.dir === 'down') { d = `M22,${padT + 8} L22,${bottom - 6}` }
+    svgEl('path', { d, class: 'pt-arrow', 'marker-end': 'url(#pt-head)' }, g)
+    if (a.label && tx) { const t = svgEl('text', { x: tx, y: ty, class: 'pt-arrow-label', 'text-anchor': anchor }, g); t.textContent = a.label }
+    reveal(g, mark(s, a.at), { ...at2(s, a), noMove: true })
+  }
+  const defs = svgEl('defs', {}, svg), m = svgEl('marker', { id: 'pt-head', markerUnits: 'userSpaceOnUse', markerWidth: 26, markerHeight: 26, refX: 13, refY: 13, orient: 'auto' }, defs)
+  svgEl('path', { d: 'M0,0 L26,13 L0,26 z', fill: '#CC5833' }, m)
+  const box = $('div', 'graph'); box.append(svg)
+  return wrapWithSide(s, v, box)
+}
+
+function chemOrbitals(s, v) {
+  const L = D.layouts[v.layout]
+  const rows = $('div', 'chem-col')
+  const perRow = v.perRow ?? 99
+  let row = null
+  const subEls = []
+  const spans = []
+  L.subs.forEach((sub, i) => {
+    if (i % perRow === 0) { row = $('div', 'orb-row'); rows.append(row) }
+    const el = $('div', 'orb-sub'), boxes = $('div', 'orb-boxes')
+    const bx = sub.boxes.map((_, j) => { const b = $('div', `orb-box${sub.bad?.includes(j) ? ' bad' : ''}`); boxes.append(b); return b })
+    el.append(boxes, $('div', 'orb-lbl', sub.sub))
+    row.append(el); subEls.push(el)
+    spans.push(bx)
+  })
+  // electrons in fill order; each arrow appears when its count is reached
+  const steps = (v.reveal ?? [[L.order.length, 0]]).map(([n, m]) => [n, m === 0 ? 0 : m === -9 ? -9 : mark(s, m)])
+  L.order.forEach((e, i) => {
+    const arrow = $('span', '', e.spin)
+    if (e.color) arrow.style.color = e.color
+    spans[e.s][e.b].append(arrow)
+    const step = steps.find(([n]) => i < n)
+    if (!step) { arrow.style.visibility = 'hidden'; return }
+    const k = steps.indexOf(step), prevN = k ? steps[k - 1][0] : 0
+    reveal(arrow, step[1] + (step[1] > 0 ? Math.min(0.9, (i - prevN) * (v.gap ?? 0.12)) : 0))
+  })
+  for (const [sub, a, b] of v.hl ?? []) { const idx = L.subs.findIndex(x => x.sub === sub); if (idx >= 0) hls.push({ el: subEls[idx], at: mark(s, a), until: b != null ? mark(s, b) : 1e9 }) }
+  const main = $('div', 'chem-col'); main.append(rows)
+  if (v.config) main.append(reveal($('div', 'orb-config', tex(v.config.tex ?? L.tex)), mark(s, v.config.at)))
+  return wrapWithSide(s, v, main)
+}
+
+function chemWaves(s, v) {
+  const w = $('div', 'waves'), Wd = 700, Hh = 110
+  v.waves.forEach((wv, i) => {
+    const row = $('div', 'wave-row')
+    row.append($('div', 'wave-lbl', `${inl(wv.label)}${wv.sub ? `<small>${inl(wv.sub)}</small>` : ''}`))
+    const svg = svgEl('svg', { viewBox: `0 0 ${Wd} ${Hh}`, width: Wd, height: Hh, class: 'wave-svg' })
+    const amp = (wv.amp ?? 0.8) * (Hh / 2 - 8), mid = Hh / 2
+    let d = ''
+    for (let k = 0; k <= 600; k++) { const x = 10 + (Wd - 20) * k / 600, y = mid - amp * Math.sin(2 * Math.PI * wv.cycles * k / 600); d += (k ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1) }
+    svgEl('line', { x1: 10, x2: Wd - 10, y1: mid, y2: mid, stroke: '#d5dacd', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, svg)
+    const p = svgEl('path', { d, class: 'wv', stroke: wv.color ?? '#2E4036', pathLength: 1000 }, svg)
+    draws.push({ el: p, at: mark(s, wv.at) })
+    if (wv.lambdaAt != null) {
+      const x0 = 10 + (Wd - 20) * 0.25 / wv.cycles, x1 = x0 + (Wd - 20) / wv.cycles, yT = mid - amp - 2
+      const g = svgEl('g', {}, svg)
+      svgEl('path', { d: `M${x0},${yT + 10} L${x0},${yT - 2} L${x1},${yT - 2} L${x1},${yT + 10}`, class: 'wave-mark' }, g)
+      const t = svgEl('text', { x: (x0 + x1) / 2, y: yT - 8, class: 'wave-mark-t' }, g); t.textContent = 'λ'
+      svg.setAttribute('viewBox', `0 -30 ${Wd} ${Hh + 30}`); svg.setAttribute('height', Hh + 30)
+      reveal(g, mark(s, wv.lambdaAt), { noMove: true })
+    }
+    if (wv.ampAt != null) {
+      const x = 10 + (Wd - 20) * 1.75 / wv.cycles
+      const g = svgEl('g', {}, svg)
+      svgEl('path', { d: `M${x},${mid} L${x},${mid + amp}`, class: 'wave-mark', stroke: '#CC5833' }, g).setAttribute('stroke', '#CC5833')
+      const t = svgEl('text', { x: x + 75, y: mid + amp / 2 + 8, class: 'wave-mark-t' }, g); t.textContent = 'amplitude'; t.setAttribute('fill', '#CC5833')
+      reveal(g, mark(s, wv.ampAt), { noMove: true })
+    }
+    row.append(svg)
+    w.append(reveal(row, mark(s, wv.at) - 0.05))
+  })
+  return wrapWithSide(s, v, w)
+}
+
+const SPEC = [['Radio', '#6d7b8f'], ['Micro-<br>wave', '#7d8a6b'], ['Infrared', '#b0533a'], ['Visible', 'linear-gradient(90deg,#e04436,#f2a33a,#f0d43a,#4fb35a,#3a7fd4,#7b48c4)'], ['Ultra-<br>violet', '#6b3fa0'], ['X-ray', '#3f4b8a'], ['Gamma', '#232a4d']]
+function chemSpectrum(s, v) {
+  const w = $('div', 'spec'), row = $('div', 'spec-row')
+  SPEC.forEach(([name, bg], i) => {
+    const seg = $('div', 'spec-seg', name); seg.style.background = bg
+    row.append(reveal(seg, mark(s, v.segAt?.[i] ?? v.at ?? 0)))
+  })
+  const arrow = (left, right, dir, at) => { const a = $('div', 'spec-arrow', `<span>${left}</span><div class="bar ${dir}"></div><span class="end">${right}</span>`); return reveal(a, mark(s, at)) }
+  if (v.freqAt != null) w.append(arrow('Low frequency', 'High frequency', 'r', v.freqAt))
+  if (v.energyAt != null) w.append(arrow('Low energy', 'High energy', 'r', v.energyAt))
+  w.append(row)
+  if (v.waveAt != null) w.append(arrow('Long wavelength', 'Short wavelength', 'r', v.waveAt))
+  return wrapWithSide(s, v, w)
+}
+
+const LINE_COLORS = { 656: '#e5483a', 486: '#2fb8a0', 434: '#3a7fd4', 410: '#8a46c8' }
+function chemBohr(s, v) {
+  const W = 760, H = 420, cx = 210, cy = 210, r = n => 22 + n * 30
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H })
+  for (let n = 1; n <= 6; n++) {
+    svgEl('circle', { cx, cy, r: r(n), class: 'bohr-ring' }, svg)
+    const t = svgEl('text', { x: cx - r(n) + 4, y: cy - 4, class: 'bohr-n' }, svg); t.textContent = n
+  }
+  svgEl('circle', { cx, cy, r: 16, fill: '#CC5833' }, svg)
+  const ang = -0.65, px = n => cx + r(n) * Math.cos(ang), py = n => cy + r(n) * Math.sin(ang)
+  if (v.groundAt != null) reveal(svgEl('circle', { cx: cx + r(1), cy, r: 9, fill: '#2E4036' }, svg), mark(s, v.groundAt), { ...(v.groundUntil != null ? { until: mark(s, v.groundUntil) } : {}), noMove: true })
+  const bx = 440, by = 120, bw = 300, bh = 130
+  svgEl('rect', { x: bx, y: by, width: bw, height: bh, rx: 12, class: 'bohr-box' }, svg)
+  const t = svgEl('text', { x: bx + bw / 2, y: by + bh + 70, class: 'bohr-nm', 'font-size': 18 }, svg); t.textContent = 'hydrogen bright-line spectrum (nm)'
+  const sx = nm => bx + 15 + (nm - 400) / 300 * (bw - 30)
+  ;(v.jumps ?? []).forEach((j, k) => {
+    const at = mark(s, j.at), next = v.jumps[k + 1] ? mark(s, v.jumps[k + 1].at) : undefined
+    const col = LINE_COLORS[j.nm] ?? '#CC5833'
+    const g = svgEl('g', {}, svg)
+    svgEl('circle', { cx: px(j.from), cy: py(j.from), r: 9, fill: '#2E4036', opacity: 0.3 }, g)
+    svgEl('line', { x1: px(j.from), y1: py(j.from), x2: px(j.to), y2: py(j.to), stroke: col, 'stroke-width': 6 }, g)
+    svgEl('circle', { cx: px(j.to), cy: py(j.to), r: 9, fill: '#2E4036' }, g)
+    // wavy photon leaving the atom
+    let d = ''; for (let q = 0; q <= 40; q++) { const x = px(j.to) + 60 + q * 2.2, y = py(j.to) - 30 + 8 * Math.sin(q / 2.2); d += (q ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1) }
+    svgEl('path', { d, stroke: col, 'stroke-width': 4, fill: 'none' }, g)
+    reveal(g, at, { until: next, noMove: true })
+    const line = svgEl('g', {}, svg)
+    svgEl('rect', { x: sx(j.nm) - 3, y: by + 6, width: 6, height: bh - 12, fill: col }, line)
+    const lt = svgEl('text', { x: sx(j.nm) + (j.nm === 410 ? -9 : j.nm === 434 ? 9 : 0), y: by + bh + 26, class: 'bohr-nm' }, line); lt.textContent = j.nm
+    reveal(line, at + 0.4, { noMove: true })
+  })
+  const box = $('div', 'graph'); box.append(svg)
+  return wrapWithSide(s, v, box)
+}
+
+function chemCircles(s, v) {
+  const w = $('div', 'circ')
+  for (const c of v.items) {
+    const it = $('div', 'circ-item'), ball = $('div', 'circ-ball', inl(c.label))
+    ball.style.width = ball.style.height = `${c.r * 2}px`; ball.style.background = c.color ?? '#e5e6db'
+    if (c.r < 34) ball.style.fontSize = '20px'
+    it.append(ball, $('div', 'circ-sub', inl(c.sub ?? '')))
+    w.append(reveal(it, mark(s, c.at)))
+  }
+  return wrapWithSide(s, v, w)
+}
+
+// curve: the heating (or cooling) curve of water, as on the chemistry site. Part i (1-5) draws at drawAt[i-1]
+// (default: already drawn), turns orange at hl [[part, marker]], and labels/dots appear at their markers.
+// Text may use T_f-style subscripts.
+const subTex = t => String(t).replace(/_([a-z]+)/g, '<tspan dy="6" font-size="0.7em">$1</tspan><tspan dy="-6">\u200b</tspan>')
+function chemCurve(s, v) {
+  const W = 700, H = 420, x0 = 90, x1 = 670, yTop = 40, yBot = 360
+  const heat = [[0, -40], [60, 0], [140, 0], [300, 100], [480, 100], [540, 135]], cool = [[0, 135], [60, 100], [240, 100], [400, 0], [480, 0], [540, -40]]
+  const pts = v.cooling ? cool : heat
+  const X = x => x0 + x * (x1 - x0) / 540, Y = T => yBot - (T + 40) * (yBot - yTop) / 185
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'phase-curve' })
+  svgEl('line', { x1: x0, y1: yBot, x2: x1, y2: yBot, stroke: '#2E4036', 'stroke-width': 3 }, svg)
+  svgEl('line', { x1: x0, y1: yBot, x2: x0, y2: yTop - 10, stroke: '#2E4036', 'stroke-width': 3 }, svg)
+  for (const T of [0, 100]) {
+    svgEl('line', { x1: x0, x2: x1, y1: Y(T), y2: Y(T), stroke: '#879783', 'stroke-dasharray': '7 8', 'stroke-width': 2 }, svg)
+    svgEl('text', { x: x0 - 12, y: Y(T) + 8, 'text-anchor': 'end', 'font-size': 24, 'font-weight': 700, fill: '#2E4036' }, svg).textContent = `${T} °C`
+  }
+  const ax = svgEl('text', { x: (x0 + x1) / 2, y: H - 14, 'text-anchor': 'middle', 'font-size': 22, fill: '#536448' }, svg)
+  ax.textContent = v.cooling ? 'Energy released →' : 'Energy absorbed →'
+  const ay = svgEl('text', { x: 26, y: (yTop + yBot) / 2, 'text-anchor': 'middle', 'font-size': 22, fill: '#536448', transform: `rotate(-90 26 ${(yTop + yBot) / 2})` }, svg)
+  ay.textContent = 'Temperature'
+  pts.slice(0, -1).forEach((p, i) => {
+    const q = pts[i + 1], d = `M${X(p[0])},${Y(p[1])} L${X(q[0])},${Y(q[1])}`
+    const base = svgEl('path', { d, stroke: '#2E4036', 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none', pathLength: 1000 }, svg)
+    const at = v.drawAt?.[i]
+    if (at == null) draws.push({ el: base, at: -9 })
+    else if (at === false) base.style.display = 'none'
+    else draws.push({ el: base, at: mark(s, at) })
+    for (const [part, m] of v.hl ?? []) if (part === i + 1) reveal(svgEl('path', { d, stroke: '#CC5833', 'stroke-width': 11, 'stroke-linecap': 'round', fill: 'none' }, svg), mark(s, m))
+    if (v.numbers !== false) {
+      const flat = p[1] === q[1], mx = (X(p[0]) + X(q[0])) / 2 + (flat ? 0 : -24), my = (Y(p[1]) + Y(q[1])) / 2 + (flat ? -28 : 10)
+      const g = svgEl('g', {}, svg)
+      svgEl('circle', { cx: mx, cy: my, r: 18, fill: '#fffdf7', stroke: '#2E4036', 'stroke-width': 2 }, g)
+      svgEl('text', { x: mx, y: my + 8, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: '#2E4036' }, g).textContent = i + 1
+      const at2 = v.drawAt?.[i]; if (at2 === false) g.style.display = 'none'; else reveal(g, at2 == null ? 0 : mark(s, at2))
+    }
+  })
+  for (const lb of v.labels ?? []) {
+    const e = svgEl('text', { x: lb.x, y: lb.y, 'text-anchor': lb.anchor ?? 'start', 'font-size': lb.size ?? 24, 'font-weight': 800, fill: lb.color ?? '#3D6B9A' }, svg)
+    e.innerHTML = subTex(lb.text)
+    reveal(e, mark(s, lb.at))
+  }
+  for (const d of v.dots ?? []) reveal(svgEl('circle', { cx: X(d.x), cy: Y(d.T), r: 11, fill: '#CC5833' }, svg), mark(s, d.at))
+  const box = $('div', 'curve-box'); box.append(svg)
+  return wrapWithSide(s, v, box)
+}
+
+function chemTile(s, v) {
+  const t = $('div', 'tile')
+  const parts = [['tz', v.z], ['ts', v.sym], ['tn', v.name], ['tm', v.mass]]
+  parts.forEach(([cls, val]) => {
+    const el = $('div', cls, val); t.append(el)
+    const on = v.on?.[cls]; if (on) hls.push({ el, at: mark(s, on[0]), until: on[1] != null ? mark(s, on[1]) : 1e9, cls: 'on' })
+  })
+  reveal(t, 0)
+  return wrapWithSide(s, v, t)
+}
+
+function modelSvg(type) {
+  const S = 220, c = S / 2, svg = svgEl('svg', { viewBox: `0 0 ${S} ${S}`, width: S, height: S })
+  if (type === 'sphere') { svgEl('circle', { cx: c, cy: c, r: 80, fill: '#9aa69c' }, svg); svgEl('circle', { cx: c - 26, cy: c - 28, r: 22, fill: '#ffffff', opacity: 0.45 }, svg) }
+  if (type === 'plum') {
+    svgEl('circle', { cx: c, cy: c, r: 86, fill: '#f2c9b8', stroke: '#CC5833', 'stroke-width': 3 }, svg)
+    for (const [x, y] of [[-40, -38], [24, -52], [52, 4], [-8, 8], [-52, 34], [20, 48], [-20, 66], [58, -40]]) { svgEl('circle', { cx: c + x, cy: c + y, r: 11, fill: '#2E4036' }, svg); const t = svgEl('text', { x: c + x, y: c + y + 5, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#fff' }, svg); t.textContent = '−' }
+    const t = svgEl('text', { x: c + 30, y: c + 30, 'font-size': 26, 'font-weight': 800, fill: '#CC5833' }, svg); t.textContent = '+'
+  }
+  if (type === 'nuclear') {
+    svgEl('circle', { cx: c, cy: c, r: 92, fill: 'none', stroke: '#d5dacd', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, svg)
+    svgEl('circle', { cx: c, cy: c, r: 10, fill: '#CC5833' }, svg)
+    for (const [x, y] of [[-60, -40], [50, -62], [70, 30], [-30, 70], [-78, 20]]) svgEl('circle', { cx: c + x, cy: c + y, r: 7, fill: '#2E4036' }, svg)
+  }
+  if (type === 'bohr') {
+    for (const r of [40, 66, 92]) svgEl('circle', { cx: c, cy: c, r, fill: 'none', stroke: '#879783', 'stroke-width': 2 }, svg)
+    svgEl('circle', { cx: c, cy: c, r: 14, fill: '#CC5833' }, svg)
+    for (const [r, a] of [[40, 0.4], [66, 2.2], [66, -0.9], [92, 3.6]]) svgEl('circle', { cx: c + r * Math.cos(a), cy: c + r * Math.sin(a), r: 8, fill: '#2E4036' }, svg)
+  }
+  if (type === 'cloud') {
+    const defs = svgEl('defs', {}, svg), g = svgEl('radialGradient', { id: 'cloudg' }, defs)
+    svgEl('stop', { offset: '0%', 'stop-color': '#3D6B9A', 'stop-opacity': 0.75 }, g); svgEl('stop', { offset: '100%', 'stop-color': '#3D6B9A', 'stop-opacity': 0 }, g)
+    svgEl('circle', { cx: c, cy: c, r: 96, fill: 'url(#cloudg)' }, svg)
+    svgEl('circle', { cx: c, cy: c, r: 10, fill: '#CC5833' }, svg)
+  }
+  if (type === 'neutron') {
+    for (const [x, y, p] of [[-14, -10, 1], [12, -12, 0], [-10, 14, 0], [14, 12, 1], [0, 0, 1]]) { svgEl('circle', { cx: c + x * 2.2, cy: c + y * 2.2, r: 26, fill: p ? '#CC5833' : '#9aa69c', stroke: '#fff', 'stroke-width': 3 }, svg); const t = svgEl('text', { x: c + x * 2.2, y: c + y * 2.2 + 8, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: '#fff' }, svg); t.textContent = p ? '+' : 'n' }
+  }
+  if (type === 'tube') {
+    svgEl('rect', { x: 20, y: 80, width: 180, height: 60, rx: 30, fill: '#e5e6db', stroke: '#2E4036', 'stroke-width': 3 }, svg)
+    svgEl('line', { x1: 50, y1: 110, x2: 185, y2: 110, stroke: '#3D6B9A', 'stroke-width': 5, 'stroke-dasharray': '10 6' }, svg)
+    for (const [x, s] of [[30, '−'], [180, '+']]) { const t = svgEl('text', { x, y: 70, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800, fill: '#CC5833' }, svg); t.textContent = s }
+  }
+  if (type === 'plate') {
+    svgEl('rect', { x: 40, y: 50, width: 140, height: 120, rx: 10, fill: '#2b2f2c' }, svg)
+    svgEl('circle', { cx: 110, cy: 110, r: 34, fill: '#f4f1d8', opacity: 0.8 }, svg)
+    const t = svgEl('text', { x: 110, y: 198, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#2E4036' }, svg); t.textContent = 'fogged by uranium'
+  }
+  return svg
+}
+const FOIL = `<svg viewBox="0 0 640 260" width="640" height="260"><rect x="300" y="20" width="16" height="220" fill="#E9C46A" stroke="#b8902e" stroke-width="2"/><text x="308" y="256" text-anchor="middle" font-size="16" font-weight="700" fill="#2E4036">gold foil</text><rect x="10" y="110" width="70" height="40" rx="8" fill="#2E4036"/><text x="45" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">α source</text>${[50, 85, 175, 210].map(y => `<line x1="80" y1="130" x2="620" y2="${y + (y - 130) * 0.6}" stroke="#CC5833" stroke-width="3" opacity=".55"/>`).join('')}<line x1="80" y1="130" x2="620" y2="130" stroke="#CC5833" stroke-width="3" opacity=".55"/><path d="M80,128 L300,122 L120,40" stroke="#2E4036" stroke-width="4" fill="none"/><path d="M80,132 L300,140 L150,236" stroke="#2E4036" stroke-width="4" fill="none"/><text x="630" y="30" text-anchor="end" font-size="18" font-weight="700" fill="#a33d20">most pass straight through</text><text x="120" y="24" font-size="18" font-weight="700" fill="#2E4036">a few bounce back!</text></svg>`
+function chemModels(s, v) {
+  const row = $('div', 'cards')
+  for (const it of v.items) {
+    const card = $('div', 'card wide model-card')
+    card.append(it.type === 'foil' ? $('div', '', FOIL) : modelSvg(it.type))
+    if (it.label) card.append($('div', 'name', inl(it.label)))
+    if (it.sub) card.append($('div', 'd', inl(it.sub)))
+    row.append(reveal(card, mark(s, it.at)))
+  }
+  return wrapWithSide(s, v, row)
+}
+
+// ---------- history views ----------
+// histmap: one step of the history site's map. Territories fade in at landsAt, routes draw at routesAt[i], cities at citiesAt.
+function histMap(s, v) {
+  const L = D.layouts[v.layout], st = L.steps[v.step], B = L.bases[st.base]
+  const [vx, vy, vw, vh] = v.vb ?? st.vb, k = vw / 1000
+  const W = v.side?.length || s.countdown ? 800 : 980, H = Math.round(W * vh / vw)
+  const svg = svgEl('svg', { viewBox: `${vx} ${vy} ${vw} ${vh}`, width: W, height: H })
+  const defs = svgEl('defs', {}, svg), clip = svgEl('clipPath', { id: 'hland' }, defs)
+  svgEl('path', { d: B.land }, clip)
+  svgEl('rect', { x: -B.w, y: -B.h, width: B.w * 3, height: B.h * 3, fill: '#CFE0E6' }, svg)
+  svgEl('path', { d: B.land, fill: '#F3ECDD' }, svg)
+  svgEl('path', { d: B.lakes, fill: '#CFE0E6' }, svg)
+  for (const r of B.rivers) svgEl('path', { d: r, fill: 'none', stroke: '#8FB2C6', 'stroke-width': 1.4 * k }, svg)
+  const g = svgEl('g', { 'clip-path': 'url(#hland)' }, svg)
+  st.lands.forEach(l => { const lg = svgEl('g', {}, g); svgEl('path', { d: l.d, fill: l.color, opacity: l.faint ? 0.18 : 0.5 }, lg); reveal(lg, mark(s, v.landsAt ?? 0), { noMove: true }) })
+  svgEl('path', { d: B.land, fill: 'none', stroke: '#9DB2B9', 'stroke-width': 0.8 * k }, svg)
+  st.routes.forEach((r, i) => {
+    const at = mark(s, (v.routesAt ?? [])[i] ?? v.routesAt?.[0] ?? 0)
+    if (r.arrow) { const m = svgEl('marker', { id: `hah${i}`, viewBox: '0 0 10 10', refX: 7, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto' }, defs); svgEl('path', { d: 'M0,0 L10,5 L0,10 z', fill: r.color }, m) }
+    const p = svgEl('path', { d: r.d, fill: 'none', stroke: r.color, 'stroke-width': (r.label ? 3.4 : 2.2) * k, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...(r.arrow ? { 'marker-end': `url(#hah${i})` } : {}), ...(r.dashed ? { 'stroke-dasharray': `${9 * k} ${7 * k}` } : { pathLength: 1000 }) }, svg)
+    if (r.dashed) reveal(p, at, { noMove: true }); else draws.push({ el: p, at })
+    if (r.label) { const tx = svgEl('text', { x: r.at[0], y: r.at[1] - 8 * k, 'text-anchor': 'middle', 'font-size': 19 * k, 'font-weight': 800, fill: r.color, 'paint-order': 'stroke', stroke: '#ffffffcc', 'stroke-width': 3 * k }, svg); tx.textContent = r.label; reveal(tx, at + 1, { noMove: true }) }
+  })
+  st.lands.filter(l => l.label && l.at).forEach(l => { const tx = svgEl('text', { x: l.at[0], y: l.at[1], 'text-anchor': 'middle', 'font-size': 24 * k, 'font-weight': 800, fill: '#3a2a20', 'paint-order': 'stroke', stroke: '#ffffffb0', 'stroke-width': 3 * k }, svg); tx.textContent = l.label; reveal(tx, mark(s, v.landsAt ?? 0) + 0.3, { noMove: true }) })
+  st.tags.forEach(tg => { const tx = svgEl('text', { x: tg.x, y: tg.y, 'text-anchor': 'middle', 'font-size': 17 * k, 'font-weight': 700, 'font-style': 'italic', fill: '#7A3B22', 'paint-order': 'stroke', stroke: '#fffdf8', 'stroke-width': 3 * k }, svg); tx.textContent = tg.text; reveal(tx, mark(s, v.tagsAt ?? 0), { noMove: true }) })
+  const cg = svgEl('g', {}, svg)
+  st.cities.forEach(c => {
+    svgEl('circle', { cx: c.x, cy: c.y, r: (c.big ? 5 : 3.6) * k, fill: '#24303F', stroke: '#fff', 'stroke-width': 0.8 * k }, cg)
+    const tx = svgEl('text', { x: c.x + (c.side === 'left' ? -7 : c.side === 'below' ? 0 : 7) * k, y: c.y + (c.side === 'below' ? 17 : -6) * k, 'text-anchor': c.side === 'left' ? 'end' : c.side === 'below' ? 'middle' : 'start', 'font-size': (c.big ? 20 : 17) * k, 'font-weight': 700, fill: '#24303F', 'paint-order': 'stroke', stroke: '#fffdf8', 'stroke-width': 3 * k }, cg)
+    tx.textContent = c.name
+  })
+  reveal(cg, mark(s, v.citiesAt ?? 0), { noMove: true })
+  const box = $('div', 'graph'); box.append(svg)
+  return wrapWithSide(s, v, box)
+}
+
+// chain: cause → effect boxes, each appearing on its marker.
+function histChain(s, v) {
+  const w = $('div', 'hchain')
+  v.items.forEach((it, i) => {
+    const row = $('div', 'hchain-row')
+    if (i) row.append($('div', 'hchain-arrow', '↓'))
+    row.append($('div', `hchain-box${i === v.items.length - 1 ? ' last' : ''}`, inl(it.text)))
+    w.append(reveal(row, mark(s, it.at)))
+  })
+  return wrapWithSide(s, v, w)
+}
+
+// timeline: a single axis with events appearing on their markers.
+function histTimeline(s, v) {
+  const [y0, y1] = v.range, W = 1080, x = y => 30 + (y - y0) / (y1 - y0) * (W - 60)
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} 380`, width: W, height: 380 })
+  svgEl('line', { x1: 20, x2: W - 20, y1: 180, y2: 180, stroke: '#24303F', 'stroke-width': 4 }, svg)
+  for (const tk of v.ticks ?? []) { const tx = svgEl('text', { x: x(tk), y: 212, 'text-anchor': 'middle', 'font-size': 15, 'font-family': 'IBM Plex Mono', fill: '#6A6F78' }, svg); tx.textContent = tk < 0 ? `${-tk} BCE` : tk === 0 ? '0' : `${tk} CE`; svgEl('line', { x1: x(tk), x2: x(tk), y1: 172, y2: 188, stroke: '#24303F', 'stroke-width': 2 }, svg) }
+  v.events.forEach((e, i) => {
+    const up = i % 2 === 0, g = svgEl('g', {}, svg), ex = x(e.year)
+    svgEl('line', { x1: ex, x2: ex, y1: 180, y2: up ? 120 - (i % 4 === 0 ? 0 : 40) : 258 + (i % 4 === 1 ? 0 : 40), stroke: e.color ?? '#B5482A', 'stroke-width': 2.5 }, g)
+    svgEl('circle', { cx: ex, cy: 180, r: 9, fill: e.color ?? '#B5482A' }, g)
+    const ty = up ? 110 - (i % 4 === 0 ? 0 : 40) : 282 + (i % 4 === 1 ? 0 : 40)
+    const t1 = svgEl('text', { x: ex, y: ty - 18, 'text-anchor': 'middle', 'font-size': 15, 'font-family': 'IBM Plex Mono', 'font-weight': 600, fill: e.color ?? '#B5482A' }, g); t1.textContent = e.date
+    const t2 = svgEl('text', { x: ex, y: ty + 2, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 800, fill: '#24303F' }, g); t2.textContent = e.label
+    reveal(g, mark(s, e.at), { noMove: true })
+  })
+  return wrapWithSide(s, v, svg)
+}
+
+window.render = t => {
+  let i = 0
+  while (i < D.scenes.length - 1 && t >= D.scenes[i].start + D.scenes[i].dur) i++
+  const s = D.scenes[i], lt = t - s.start
+  if (i !== cur) { cur = i; build(s) }
+  const sig = [i]
+  for (const it of items) {
+    let p = ease(clamp((lt - it.at) / 0.45))
+    if (it.until != null && lt >= it.until) p = Math.min(p, 1 - ease(clamp((lt - it.until) / 0.3)))
+    it.el.style.opacity = p
+    it.el.style.transform = p < 1 && !it.noMove ? `translateY(${((1 - p) * 16).toFixed(1)}px)` : ''
+    sig.push(Math.round(p * 30))
+  }
+  for (const h of hls) { const on = lt >= h.at && lt < (h.until ?? 1e9); h.el.classList.toggle(h.cls ?? 'hl', on); sig.push(+on) }
+  for (const f of flips) { const p = ease(clamp((lt - f.at) / 0.35)); f.a.style.opacity = 1 - p; f.b.style.opacity = p; sig.push(Math.round(p * 20)) }
+  for (const vs of versions) {
+    if (vs.fade) { const p = ease(clamp((lt - vs.ats[0]) / 0.4)); vs.spans[0].style.opacity = 1 - 0.75 * p; sig.push(Math.round(p * 10)); continue }
+    let k = 0
+    vs.ats.forEach((a, j) => { if (lt >= a) k = j })
+    vs.spans.forEach((sp, j) => { const p = j === k ? (j === 0 ? 1 : ease(clamp((lt - vs.ats[j]) / 0.4))) : 0; sp.style.opacity = p })
+    sig.push(k * 100 + Math.round(ease(clamp((lt - vs.ats[k]) / 0.4)) * 20))
+  }
+  for (const d of draws) { const p = clamp((lt - d.at) / 1.8); d.el.style.strokeDasharray = 1000; d.el.style.strokeDashoffset = (1000 * (1 - ease(p))).toFixed(1); sig.push(Math.round(p * 60)) }
+  // caption: current sentence with spoken words dark
+  const at = lt - s.lead
+  let si = 0
+  for (let k = 0; k < sentences.length; k++) if (sentences[k][0].t <= at) si = k
+  const sent = sentences[si] ?? []
+  const said = sent.filter(w => w.t <= at).length
+  const cap = document.getElementById('caption')
+  const key = `${i}:${si}:${said}`
+  if (cap.dataset.key !== key) {
+    cap.dataset.key = key
+    cap.innerHTML = '<div>' + sent.map((w, k) => `<span class="w${k < said ? ' said' : ''}">${w.w}</span>`).join(' ') + '</div>'
+  }
+  sig.push(key)
+  if (timer) {
+    const startCd = s.lead + s.audio + 0.3, left = Math.max(0, s.countdown - (lt - startCd))
+    const frac = clamp(left / s.countdown)
+    timer.num.textContent = Math.ceil(Math.min(left, s.countdown))
+    timer.ring.setAttribute('stroke-dashoffset', (326.7 * (1 - frac)).toFixed(1))
+    sig.push(Math.ceil(left), Math.round(frac * 120))
+  }
+  const px = Math.round(1280 * t / total)
+  document.getElementById('fill').style.width = px + 'px'
+  sig.push(px)
+  return sig.join(',')
+}
+</script>
+</body>
+</html>

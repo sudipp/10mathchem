@@ -1,0 +1,96 @@
+// Chapter 2: Atomic theory, atomic structure, light & nuclear chemistry (Unit 2). Assembles notes (ch2-notes.js) and the
+// practice bank (ch2-items.js) with the chapter-level summary, checklist and flashcards.
+import { sections } from './ch2-notes.js'
+import items, { T } from './ch2-items.js'
+
+const cards = [
+  // Atomic theory
+  { q: 'Democritus: contribution?', a: '~400 BC. Matter is made of tiny, indivisible particles called “atomos.” Reasoning only: no experiments, no model.' },
+  { q: 'Alchemy: contribution?', a: '~300 BC to the 1600s. Tried to turn cheap metals into gold (failed) but developed lab tools and techniques and found new substances: the start of chemistry.' },
+  { q: 'Dalton (1803): contribution and model?', a: 'Atomic theory: atoms of an element are identical, atoms combine in whole-number ratios, reactions rearrange atoms. Model: solid sphere (billiard ball).' },
+  { q: 'Becquerel (1896): what and how?', a: 'Discovered radioactivity. Uranium salts fogged a photographic plate wrapped in black paper with no sunlight.' },
+  { q: 'Thomson (1897): what, experiment and model?', a: 'Discovered the electron. Cathode ray tube (beam bent toward the + plate). Model: plum pudding (electrons in a positive sphere).' },
+  { q: 'Rutherford (1911): what, experiment and model?', a: 'Discovered the nucleus. Gold foil experiment: most alphas passed through, a few bounced back. Model: nuclear atom, mostly empty space.' },
+  { q: 'Bohr (1913): what and which model?', a: 'Electrons orbit in fixed energy levels and jump between them; explained hydrogen’s line spectrum. Planetary model. Only works for hydrogen.' },
+  { q: 'Schrödinger (1926): what and which model?', a: 'Electron is a wave; orbitals are regions where an electron is likely found. Electron cloud (quantum mechanical) model.' },
+  { q: 'Chadwick (1932): what and how?', a: 'Discovered the neutron (neutral, mass ≈ proton). Bombarded beryllium with alpha particles and detected neutral radiation.' },
+  { q: 'Order of the nine names (and the mnemonic)?', a: 'Democritus, Alchemy, Dalton, Becquerel, Thomson, Rutherford, Bohr, Schrödinger, Chadwick. “Dinosaurs Ate Dalton’s Bagels; Then Rutherford Bit Several Chickens.”' },
+  // Structure
+  { q: 'Charge, mass and location of proton, neutron, electron?', a: 'Proton +1, ~1 amu, nucleus. Neutron 0, ~1 amu, nucleus. Electron −1, ~0 amu (1/1836), electron cloud.' },
+  { q: 'How do you get protons, neutrons and electrons from ᴬ_Z X^q?', a: 'Protons = Z (bottom). Neutrons = A − Z. Electrons = Z − charge (neutral: = protons).' },
+  { q: 'What is an isotope?', a: 'Atoms of the same element (same Z) with different numbers of neutrons, so different mass numbers (C-12, C-14).' },
+  { q: 'Mass number vs atomic mass?', a: 'Mass number: whole number, protons + neutrons of one isotope. Atomic mass: decimal weighted average of all isotopes (in amu), on the periodic table.' },
+  { q: 'How many electrons do Ag⁺ (47 p) and P³⁻ (15 p) have?', a: 'Ag⁺: 47 − 1 = 46 electrons. P³⁻: 15 + 3 = 18 electrons. Negative charge = extra electrons.' },
+  { q: 'Average atomic mass: formula and check?', a: 'Σ (percent ÷ 100 × mass). It must lie between the lightest and heaviest isotope and nearest the most abundant one.' },
+  { q: 'Beanium steps?', a: 'Average mass of one bean = mass ÷ count. % of beans = count ÷ total × 100. Average = Σ (% decimal × bean mass) (= total mass ÷ total beans).' },
+  // Waves and light
+  { q: 'Wavelength, frequency, amplitude: definitions?', a: 'Wavelength λ: length of one complete wave. Frequency ν: waves passing a point per second (Hz = 1/s). Amplitude: center line to crest or trough.' },
+  { q: 'Wave equation and the speed of light?', a: 'c = λν, so ν = c ÷ λ and λ = c ÷ ν. c = 3.00 × 10⁸ m/s. Convert nm to m first (1 nm = 10⁻⁹ m).' },
+  { q: 'Electromagnetic spectrum from low to high frequency?', a: 'Radio, microwave, infrared, visible, ultraviolet, X-ray, gamma. (Raging Martians Invaded Venus Using X-ray Guns.)' },
+  { q: 'Direct or inverse: frequency & wavelength? frequency & energy?', a: 'Frequency and wavelength are INVERSE. Frequency and energy are DIRECT (E = hν). Wavelength and energy are inverse.' },
+  { q: 'Energy of one photon: equations and constants?', a: 'E = hν and E = hc ÷ λ. h = 6.63 × 10⁻³⁴ J·s (worksheet: 6.6262 × 10⁻³⁴), c = 3.00 × 10⁸ m/s. Answer in joules.' },
+  { q: 'Which equation do I use: λ given, E wanted?', a: 'Convert nm to m, then E = hc ÷ λ (or ν = c ÷ λ, then E = hν). Frequency given, E wanted: E = hν. Energy given, ν wanted: ν = E ÷ h.' },
+  { q: 'Planck (1900)?', a: 'Studied light from hot objects; energy is emitted in small specific amounts (quanta). A quantum is the minimum amount of energy change.' },
+  { q: 'Einstein (1905)?', a: 'Photoelectric effect: light knocks electrons out of a metal. Light has properties of both waves and particles (wave-particle duality). A photon is a particle of light with one quantum of energy.' },
+  { q: 'Wave-particle duality?', a: 'Light and electrons can act as both waves and particles (e.g., double-slit experiment).' },
+  // Bohr
+  { q: 'Bohr model key ideas?', a: 'Electrons exist only at specific energy levels, so they can only gain or lose certain amounts of energy, so only certain photons are produced. Photon energy = difference between levels.' },
+  { q: 'Ground state vs excited state; “energy in, photon out”?', a: 'Ground state: lowest level. Energy in: electron jumps up (excited). Falls back: photon out, with energy equal to the level difference.' },
+  { q: 'Why a line spectrum instead of a rainbow? What is an atomic fingerprint?', a: 'Only certain energy jumps exist, so only certain colors (lines) appear. Each element has its own unique line pattern: its atomic fingerprint.' },
+  { q: 'Hydrogen’s visible lines?', a: '410 nm (violet, 6→2), 434 nm (blue, 5→2), 486 nm (blue-green, 4→2), 656 nm (red, 3→2). Bigger drop = shorter wavelength = more energy.' },
+  { q: 'Bohr vs Schrödinger?', a: 'Bohr: orbits in fixed levels, works only for hydrogen. Schrödinger: orbitals (probability regions, electron cloud), works for all atoms; today’s model.' },
+  // Nuclear
+  { q: 'Alpha particle: symbol, charge, blocker?', a: '⁴₂He, +2 (a helium nucleus). Stopped by paper or skin.' },
+  { q: 'Beta particle: symbol, charge, blocker?', a: '⁰₋₁e, −1 (a high-speed electron). Stopped by thin aluminum.' },
+  { q: 'Positron: symbol, charge, blocker?', a: '⁰₊₁e, +1 (a positively charged electron). Stopped by thin aluminum like beta; it annihilates with an electron.' },
+  { q: 'Gamma: symbol, charge, blocker?', a: '⁰₀γ, 0 (pure energy). Needs several cm of lead or thick concrete.' },
+  { q: 'Penetrating power order?', a: 'Alpha < beta (and positron) < gamma. Paper → aluminum → lead/concrete.' },
+  { q: 'Class wording: decay, emission, capture?', a: 'Emission = decay: the particle is a PRODUCT (right side). Capture: the particle is a REACTANT (left side). Beta capture = electron capture.' },
+  { q: 'Alpha decay and alpha capture: how do A and Z change?', a: 'Alpha decay: A − 4, Z − 2. Alpha capture: A + 4, Z + 2.' },
+  { q: 'Beta decay and beta (electron) capture: how do A and Z change?', a: 'Beta decay: A same, Z + 1. Beta/electron capture: A same, Z − 1.' },
+  { q: 'Positron decay and positron capture: how do A and Z change?', a: 'Positron decay: A same, Z − 1. Positron capture: A same, Z + 1.' },
+  { q: 'How do you balance a nuclear equation?', a: 'Balance mass numbers (tops) and atomic numbers (bottoms) separately; name the new element from its atomic number.' },
+  // Half-life
+  { q: 'Half-life definition and stability?', a: 'Time for half the atoms of a radioactive nuclide to decay. Short half-life = less stable.' },
+  { q: 'Class half-life equation?', a: 'Mf = Mi(½)ᴺ with N = time ÷ t½ (time and t½ in the same unit). Mi = Mf ÷ (½)ᴺ.' },
+  { q: 'How much is left after 1, 2, 3, 4, 5 half-lives?', a: '50%, 25%, 12.5%, 6.25%, 3.125%. (Two half-lives is 25%, not 0%.)' },
+  { q: 'Half-life: how to find N, time or t½ with logs?', a: 'N = log(Mf ÷ Mi) ÷ log(0.5). Then time = N × t½, or t½ = time ÷ N. Do not round N early; N need not be a whole number.' },
+  { q: 'Half-life shortcut for whole numbers?', a: 'If Mi ÷ Mf is 2, 4, 8, 16, 32, then N is 1, 2, 3, 4, 5. Percent problems: use Mi = 100.' },
+  { q: 'Significant figure rule for Unit 2 calculations?', a: 'Round to the fewest sig figs in the givens (c and h have 3). Keep unrounded values until the final answer.' },
+]
+
+export default {
+  n: 2,
+  title: 'Atomic Theory, Atomic Structure, Light & Nuclear Chemistry',
+  tagline: 'Who found what, what is inside the atom, how light carries energy, and how nuclei change and decay.',
+  teacherFocus: [
+    'Atomic Theory: know the contribution (including model and experiment where it applies) of Democritus, Alchemy, Dalton, Becquerel, Thomson, Rutherford, Bohr, Schrödinger and Chadwick.',
+    'Atomic Structure table: fill in symbol, atomic #, mass #, protons, electrons and neutrons from partial information, including the ions (Ag⁺ with 46 electrons, P³⁻).',
+    'Average atomic mass: two weighted-average problems (iodine, zinc) and the Beanium table (mass of one bean, % of beans, average).',
+    'Nuclear Chemistry: complete the particle table (symbol, charge, minimum blocker) for gamma, alpha, beta and positron; write all seven nuclear equations, watching decay vs capture.',
+    'Half-Life: eight problems (final mass, initial mass, time, half-life), including non-integer N and the log method; the Half-Life WS has ten more (4.75 half-lives, 15.63% remaining, 12.8× decay).',
+    'Light & Energy: five problems using c = λν, E = hν and E = hc/λ (nm → m first); rank the electromagnetic spectrum; know direct vs inverse relationships.',
+    'Bohr model and quantum theory: ground/excited states, line-emission spectrum, atomic fingerprint, why Bohr only worked for hydrogen; Planck (1900), Einstein (1905), wave-particle duality, photons.',
+  ],
+  topics: Object.values(T),
+  minutes: { read: 60, practice: 60 },
+  sections,
+  checklist: [
+    'I can state the contribution, model and experiment for Democritus, Alchemy, Dalton, Becquerel, Thomson, Rutherford, Bohr, Schrödinger and Chadwick.',
+    'I can fill in a table of atomic number, mass number, protons, electrons and neutrons for atoms and ions (electrons = protons − charge).',
+    'I can tell mass number from atomic mass and define an isotope.',
+    'I can calculate average atomic mass from percent abundances, and complete the Beanium table.',
+    'I can explain wavelength, frequency and amplitude and rank the electromagnetic spectrum from radio to gamma.',
+    'I can use c = λν, converting nm to m first, and say that frequency and wavelength are inverse.',
+    'I can use E = hν and E = hc/λ to find photon energy, frequency or wavelength, with the right units and sig figs.',
+    'I can describe Planck’s quanta, Einstein’s photoelectric effect, photons and wave-particle duality.',
+    'I can explain ground state, excited state, line-emission spectra and the atomic fingerprint, and say why Schrödinger’s orbitals replaced Bohr’s orbits.',
+    'I can give the symbol, charge and blocking material for alpha, beta, positron and gamma radiation.',
+    'I can write and balance nuclear equations for emission/decay and capture (alpha, beta, positron), naming the new element.',
+    'I can complete a missing piece in a nuclear equation and follow a decay chain.',
+    'I can solve half-life problems for Mf, Mi, time and t½, including non-integer N with logarithms and percent-remaining problems.',
+    'I can choose the correct equation from the units and clue words in a mixed problem.',
+  ],
+  cards,
+  items,
+}

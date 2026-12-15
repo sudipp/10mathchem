@@ -1,0 +1,20 @@
+/* One-page cheat sheet. Sizes are in em, and the font size follows the page width (612pt = 8.5in), so the sheet looks the same on screen and on paper. */
+.cr-sheet-scroll{overflow-x:auto}
+.cr-sheet-wrap{container-type:inline-size;width:100%;min-width:760px;max-width:8.5in;margin:14px auto;background:#fff;box-shadow:0 2px 16px #0003}
+.cr-sheet{--pt:7.5;font:calc(var(--pt) * 100cqw / 612)/1.17 "Segoe UI","Helvetica Neue",Arial,sans-serif;color:#111;padding:2.7em;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cr-sheet .cr-sh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em;align-items:start}
+.cr-sheet .cr-sh-col{display:flex;flex-direction:column;gap:.45em;min-width:0}
+.cr-sheet .cr-sh-card{border:.14em solid var(--c);border-radius:.55em;background:var(--bg);overflow:hidden;break-inside:avoid}
+.cr-sheet .cr-sh-title{background:var(--c);color:#fff;font-weight:800;font-size:1.12em;padding:.16em .55em;letter-spacing:.03em;text-transform:uppercase}
+.cr-sheet .cr-sh-body{padding:.32em .5em .15em}
+.cr-sheet .cr-sh-item{margin:0 0 .3em;padding-left:1em;text-indent:-1em;hyphens:auto}
+.cr-sheet .cr-sh-item::before{content:"▸ ";color:var(--c);font-weight:800}
+.cr-sheet .cr-sh-b{color:var(--c);font-weight:800}
+.cr-sheet .cr-sh-hl{background:#fde047;color:#111;font-weight:700;padding:0 .14em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cr-sheet .cr-sh-trap{color:#b91c1c;font-weight:800}
+.chem-review .cr-onepage-panel{margin:0 0 30px}
+.chem-review .cr-onepage-panel>h3{margin-top:0}
+.chem-review .cr-pdf{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid #adb8aa;border-radius:22px;background:var(--cr-paper);color:var(--cr-ink);font-size:.85rem;font-weight:650;text-decoration:none}
+.chem-review .cr-sheet-ref-title{margin-top:34px;border-top:1px solid var(--cr-line);padding-top:22px}
+@page onepage{size:letter;margin:0}
+@media print{.cr-print-onepage{page:onepage}.cr-print-onepage .cr-sheet-wrap{width:8.5in;max-width:none;margin:0;box-shadow:none}}

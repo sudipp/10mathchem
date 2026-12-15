@@ -1,0 +1,127 @@
+// Chapter 1: Measurement & reference sheets. Assembles the notes (ch1-notes.js) and the practice bank (ch1-items.js).
+import { sections } from './ch1-notes.js'
+import { items } from './ch1-items.js'
+
+const topics = [
+  'Metric prefixes',
+  'Factor-label',
+  'Area & volume',
+  'Temperature',
+  'Energy, pressure & constants',
+  'Sig figs & notation',
+  'Accuracy & density',
+  'Periodic table & charges',
+  'Reference sheets & table',
+]
+
+const cards = [
+  // --- prefixes ---
+  { q: 'mega: symbol and power of ten?', a: 'M, 10⁶ (1 Mg = 1,000,000 g)' },
+  { q: 'kilo: symbol and power of ten?', a: 'k, 10³ (1 kg = 1000 g)' },
+  { q: 'deci: symbol and power of ten?', a: 'd, 10⁻¹ (10 dg = 1 g)' },
+  { q: 'centi: symbol and power of ten?', a: 'c, 10⁻² (100 cg = 1 g)' },
+  { q: 'milli: symbol and power of ten?', a: 'm, 10⁻³ (1000 mg = 1 g)' },
+  { q: 'micro: symbol and power of ten?', a: 'µ, 10⁻⁶ (10⁶ µg = 1 g)' },
+  { q: 'nano: symbol and power of ten?', a: 'n, 10⁻⁹ (10⁹ ng = 1 g)' },
+  { q: 'pico: symbol and power of ten?', a: 'p, 10⁻¹² (10¹² pg = 1 g)' },
+  { q: 'The prefix ladder from biggest to smallest, with exponents?', a: 'mega 6 · kilo 3 · base 0 · deci −1 · centi −2 · milli −3 · micro −6 · nano −9 · pico −12' },
+  { q: 'Which way does the number move when you change to a smaller unit?', a: 'It gets BIGGER (decimal moves right). Smaller unit → bigger number; bigger unit → smaller number.' },
+  { q: 'How do you find how many places to move the decimal between two prefixes?', a: 'Subtract the exponents: shift = start power − goal power. Positive → right (bigger number); negative → left (smaller number).' },
+  { q: '434 nm in meters?', a: '4.34 × 10⁻⁷ m (nano → base: 9 places left, ÷ 10⁹)' },
+  // --- equalities ---
+  { q: '1 in = ? cm', a: '2.54 cm (exact)' },
+  { q: '1 mi = ? ft = ? km', a: '5280 ft = 1.609 km' },
+  { q: '1 yd = ? ft = ? in = ? m', a: '3 ft = 36 in = 0.9144 m (so 1 ft = 12 in)' },
+  { q: '1 m = ? in = ? ft = ? yd', a: '39.37 in = 3.281 ft = 1.094 yd' },
+  { q: '1 km = ? yd = ? mi', a: '1094 yd = 0.6215 mi' },
+  { q: 'Mass equalities on the class sheet?', a: '16 oz = 1 lb · 1 kg = 2.2 lb · 454 g = 1 lb · 1 ton = 2000 lb' },
+  { q: '1 L = ? qt; 1 mL = ? cm³; 1 gal = ? L', a: '1 L = 1.0567 qt · 1 mL = 1 cm³ · 1 gal = 3.78 L' },
+  { q: '1 gal = ? qt = ? oz', a: '4 qt = 128 oz (fluid ounces)' },
+  { q: '1 qt = ? pt = ? oz', a: '2 pt = 32 oz' },
+  { q: '1 pt = ? cups = ? oz', a: '2 cups = 16 oz' },
+  { q: 'Time equalities on the class sheet?', a: '1 yr = 365 d = 12 mo = 52 wk · 1 d = 24 h · 1 h = 60 min · 1 min = 60 s' },
+  { q: 'Pressure equalities for 1 atm?', a: '760 torr = 760 mm Hg = 101.325 kPa = 14.7 psi' },
+  { q: 'Energy equality?', a: '1 cal = 4.184 J (and 1 kJ = 1000 J)' },
+  { q: 'Density of water?', a: '1 g/mL = 1 g/cm³ (so 1 mL of water has a mass of 1 g)' },
+  { q: 'In 16 oz = 1 lb and 1 qt = 32 oz, are the ounces the same?', a: 'No. The first is a mass ounce; the second is a fluid (volume) ounce.' },
+  { q: 'Which unit goes on the BOTTOM of a conversion factor?', a: 'The unit you want to cancel (the one you are given). The unit you want goes on top.' },
+  // --- area and volume ---
+  { q: '1 m² = ? cm²', a: '10⁴ cm² (square the whole factor: (100 cm)² = 10,000 cm²)' },
+  { q: '1 m³ = ? cm³', a: '10⁶ cm³ (cube the whole factor: (100 cm)³)' },
+  { q: '1 L = ? mL = ? cm³', a: '1000 mL = 1000 cm³ (and 1 m³ = 1000 L)' },
+  // --- temperature ---
+  { q: '°C from °F?', a: '°C = (°F − 32) × 5/9' },
+  { q: '°F from °C?', a: '°F = (°C × 9/5) + 32' },
+  { q: 'Kelvin from Celsius (class sheet)?', a: 'K = °C + 273 (and °C = K − 273). Kelvin has no degree sign.' },
+  { q: 'Freezing and boiling points of water on all three scales?', a: '0 °C = 32 °F = 273 K  ·  100 °C = 212 °F = 373 K' },
+  { q: 'Absolute zero in kelvin and °C?', a: '0 K = −273 °C (class value)' },
+  { q: 'A change of 1 °C equals a change of how many kelvin?', a: '1 K. ΔT is the same number in °C and K; never add 273 to a change.' },
+  { q: 'Body and room temperature in °C, °F and K?', a: '37 °C = 98.6 °F = 310 K  ·  25 °C = 77 °F = 298 K' },
+  // --- constants ---
+  { q: 'Speed of light c and its equation?', a: '3.00 × 10⁸ m/s; c = λν (wavelength in meters)' },
+  { q: 'Planck’s constant h and its equation?', a: '6.63 × 10⁻³⁴ J·s; E = hν (and E = hc/λ)' },
+  { q: 'Avogadro’s number?', a: '6.02 × 10²³ particles per mole' },
+  { q: 'Ideal gas constant R: which value for which pressure unit?', a: '0.0821 L·atm/(mol·K) for atm; 8.314 L·kPa/(mol·K) for kPa. Temperature in kelvin.' },
+  // --- sig figs and notation ---
+  { q: 'Which digits are always significant?', a: 'Non-zero digits and captive (sandwiched) zeros: 3005 has 4.' },
+  { q: 'Do leading zeros count as significant?', a: 'Never. 0.0062 has 2 sig figs.' },
+  { q: 'When do trailing zeros count?', a: 'Only if the number has a decimal point: 250 → 2, 250. → 3, 2.50 → 3, 1500. → 4.' },
+  { q: 'Sig-fig rule for multiplying and dividing?', a: 'The answer has as many SIG FIGS as the measurement with the fewest.' },
+  { q: 'Sig-fig rule for adding and subtracting?', a: 'The answer has as many DECIMAL PLACES as the measurement with the fewest.' },
+  { q: 'Do defined equalities and counted numbers limit sig figs?', a: 'No. They are exact (unlimited sig figs). In class work the sheet equalities are used this way too.' },
+  { q: 'When do you round in a multi-step problem?', a: 'Only at the very end. Keep extra digits in between.' },
+  { q: 'Rounding rule?', a: 'Look at the first digit being dropped: 5 or more rounds up; 4 or less stays. Look at that one digit only.' },
+  { q: 'What does proper scientific notation look like?', a: 'a × 10ⁿ with 1 ≤ a < 10 and n a whole number (e.g., 4.5 × 10⁻³).' },
+  { q: 'Which way does the exponent go?', a: 'Big number (10 or more) → positive exponent (decimal moved left). Number below 1 → negative exponent (decimal moved right).' },
+  { q: 'How do you type 6.02 × 10²³ on a calculator?', a: '6.02 EE 23 (do NOT press × 10 first). Use (−) for a negative exponent.' },
+  { q: 'Multiplying and dividing numbers in scientific notation?', a: 'Multiply: multiply coefficients, ADD exponents. Divide: divide coefficients, SUBTRACT exponents. Then renormalize.' },
+  // --- periodic table and ions ---
+  { q: 'Usual ion charge by group: 1, 2, 13, 15, 16, 17, 18?', a: '+1, +2, +3, −3, −2, −1, 0. (Group 14 shares electrons; transition metals vary.)' },
+  { q: 'Where are metals, nonmetals and metalloids on the table?', a: 'Metals left of the stair-step line, nonmetals right, metalloids along it (B, Si, Ge, As, Sb, Te).' },
+  { q: 'Groups vs periods?', a: 'Groups are the 18 vertical columns; periods are the 7 horizontal rows.' },
+  { q: 'Name groups 1, 2, 17 and 18.', a: 'Alkali metals, alkaline earth metals, halogens, noble gases.' },
+  { q: 'Four facts in each box of the class table?', a: 'Atomic number, symbol, name, atomic mass.' },
+  // --- polyatomic ---
+  { q: 'Mnemonic for the five common -ate ions?', a: '“Nick the Camel ate a Clam for Supper in Phoenix”: NO₃⁻, CO₃²⁻, ClO₃⁻, SO₄²⁻, PO₄³⁻.' },
+  { q: '-ite versus -ate?', a: 'The -ite ion has ONE fewer oxygen and the SAME charge (nitrate NO₃⁻ → nitrite NO₂⁻).' },
+  { q: 'Which polyatomic ion on the list is positive?', a: 'Ammonium, NH₄⁺.' },
+]
+
+const checklist = [
+  'I can write the prefix, symbol and power of ten for mega, kilo, deci, centi, milli, micro, nano and pico from memory.',
+  'I can convert between any two metric prefixes by subtracting exponents and moving the decimal the right way.',
+  'I can set up a factor-label conversion with the unit to cancel on the bottom, and show every unit cancelling.',
+  'I can chain three or more conversion factors (days → s, in → cm → m, gal → L → mL, torr → atm → kPa) without rounding in between.',
+  'I can convert rate units such as mi/h → m/s and g/mL → kg/m³ by converting the top and the bottom.',
+  'I can convert areas and volumes by squaring or cubing the whole length factor, and I know 1 mL = 1 cm³.',
+  'I can convert between °C, °F and K with K = °C + 273 and I know a temperature change is the same in °C and K.',
+  'I can use the energy and pressure equalities (1 cal = 4.184 J; 1 atm = 760 torr = 760 mm Hg = 101.325 kPa = 14.7 psi).',
+  'I can say what c, h, Avogadro’s number and R are used for and which units each carries.',
+  'I can count significant figures, including zeros, and apply the multiply/divide and add/subtract rules.',
+  'I can round only at the end, and I know exact numbers and sheet equalities do not limit sig figs.',
+  'I can write numbers in scientific notation, do arithmetic with powers of ten, and enter them on my calculator with the EE key.',
+  'I can read the class periodic table (atomic number, symbol, name, mass, group, period) and tell metals, nonmetals and metalloids apart.',
+  'I can give the usual ion charge for any main-group element and name the polyatomic ions on the class list.',
+  'I can run the U · M · S · L check (units, magnitude, sig figs, label) on every answer.',
+]
+
+export default {
+  n: 1,
+  title: 'Measurement & reference sheets',
+  tagline: 'Every later chapter runs on units, sig figs and the three reference sheets, so master the conversions, the temperature formulas and the periodic table first.',
+  teacherFocus: [
+    'Your Chemistry Conversions and Constants sheet opens with the prefix table (mega through pico): know each prefix, symbol and power of ten, and convert between any two of them.',
+    'The same sheet lists the class equalities for mass, volume, length, time, pressure and energy: use them as conversion factors in factor-label form, with the units written and cancelled.',
+    'Temperature: convert among °C, °F and K with the three formulas on the sheet, with K = °C + 273 (the class value) and no degree sign on K.',
+    'The constants block (c, h, Avogadro’s number, R, 1 cal = 4.184 J, density of water) is what Chapters 2 and 5 draw on: know what each constant is for and which units it carries.',
+    'Significant figures and scientific notation: the Unit 5 review tells you to round to the smallest number of sig figs in the given (and to the nearest whole number for the heating-curve problems), so read each instruction line.',
+    'The periodic table sheet: read atomic number, symbol, name and mass, find groups and periods, tell metals from nonmetals by the stair-step line, and use the ion charges by group.',
+    'The Polyatomic Ion List is the third reference sheet for this chapter and the key to Chapter 4 naming: recognize the ions and their charges.',
+  ],
+  topics,
+  minutes: { read: 45, practice: 45 },
+  sections,
+  checklist,
+  cards,
+  items,
+}

@@ -1,0 +1,103 @@
+// Chapter 3 of the Chemistry Mastery Guide: electron configuration, orbital diagrams and periodic trends.
+// Notes live in ch3-notes.js, the practice bank in ch3-items.js; this file assembles them with the cards and checklist.
+import { sections } from './ch3-notes.js'
+import { ITEMS, TOPIC } from './ch3-items.js'
+import { longText, shortText } from './ch3-notes.js'
+
+const teacherFocus = [
+  'Unit 3 Exam Review Q1–10 and Q12–14 (note: the sheet has no Q11): valence electrons (He 2, other noble gases 8), p sublevel = 3 orbitals / 6 electrons, 3d has MORE energy than 4s, no more than 2 electrons per orbital, 2s is the lowest-energy sublevel in Q10.',
+  'Q15–17: name the element from a configuration, including the bracket form [Kr] 5s¹ 4d¹⁰ (silver, a class exception). Add the superscripts, then find the atomic number.',
+  'Q18–24 are definitions you must be able to name: Aufbau principle (“Lazy Tenant Rule”), Pauli exclusion principle, Hund’s rule (“Empty Bus Seat Rule”), valence electrons, metals, nonmetals, transition metals.',
+  'Q25–30: draw orbital diagrams (Mg, Si, Ti) and write longhand configurations (N, K, Cr). Chromium is the class exception [Ar] 4s¹ 3d⁵.',
+  'Q31–39: shorthand configurations (Sb, Bi, Tc, Ge) and ion configurations (Te²⁻, B³⁺, Ba²⁺, Br⁻, K⁺) using the class method: subtract electrons for a + charge, add for a − charge.',
+  'Q40–52: atomic radius, first ionization energy and electronegativity comparisons and rankings, plus Mg vs Mg²⁺ and I vs I⁻ (the sheet prints “I vs. I”).',
+  'Label the periodic table: alkali metals, alkaline earth metals, transition metals, halogens, noble gases; metals are left of the stair-step line, nonmetals right.',
+  'Worksheets to redo: Orbital Diagram WS (N, Al, Cu, Xe, Mg, Mn, F, Ba, Zn, Sn, S, K and the rule-violation diagrams), Orbital & Electron Configuration WS, Periodic Trends WS.',
+]
+
+const topics = Object.values(TOPIC)
+
+const checklist = [
+  'I can state how many orbitals and how many electrons each of s, p, d and f holds (1/3/5/7 and 2/6/10/14).',
+  'I can recite the filling order through 7s and explain why 4s fills before 3d.',
+  'I can state the Pauli exclusion principle, the Aufbau principle (Lazy Tenant) and Hund’s rule (Empty Bus Seat) and what breaking each looks like.',
+  'I can draw a correct orbital diagram for any element through xenon and count its unpaired electrons.',
+  'I can look at a drawn orbital diagram and name the rule it violates and explain why.',
+  'I can write a longhand electron configuration and check that the superscripts add up to the atomic number.',
+  'I can identify an element from its electron configuration (including a bracketed noble-gas core).',
+  'I can find the number of valence electrons from a configuration or from the group number (He = 2, other noble gases = 8).',
+  'I can write shorthand configurations by going up one period and all the way right to the noble gas.',
+  'I can apply the class exceptions (Cr, Cu, and Mo, Ag, Au) and explain them with full and half-full stability.',
+  'I can write the configuration of a main-group ion by subtracting electrons for + and adding for −.',
+  'I can explain and apply the atomic radius trend, including why cations are smaller and anions larger than their atoms.',
+  'I can define and apply first ionization energy, electronegativity and electron affinity trends (up and to the right).',
+  'I can compare two atoms or rank a list for any trend using period first, then group.',
+  'I can label the alkali metals, alkaline earth metals, transition metals, halogens and noble gases, and the metals and nonmetals, on a blank periodic table.',
+]
+
+const cards = [
+  { q: 'Name the three rules for filling orbitals.', a: 'Pauli exclusion principle (2 electrons per orbital, opposite spins); Aufbau principle (lowest energy first); Hund’s rule (one electron per orbital in a sublevel before pairing).' },
+  { q: 'Pauli exclusion principle?', a: 'Each orbital holds a maximum of TWO electrons, and they must have OPPOSITE spins (↑↓).' },
+  { q: 'Aufbau principle and its class nickname?', a: 'Electrons fill the lowest-energy orbitals first. “Lazy Tenant Rule”.' },
+  { q: 'Hund’s rule and its class nickname?', a: 'Within a sublevel, put one electron in each orbital before pairing any. “Empty Bus Seat Rule”.' },
+  { q: 'How many orbitals are in s, p, d, f?', a: 's = 1, p = 3, d = 5, f = 7.' },
+  { q: 'How many electrons can s, p, d, f hold?', a: 's = 2, p = 6, d = 10, f = 14 (2 per orbital).' },
+  { q: 'How wide is each block of the periodic table?', a: 's = 2 columns (groups 1–2), p = 6 (groups 13–18), d = 10 (groups 3–12), f = 14 (the two bottom rows).' },
+  { q: 'In 2p⁴, what do the 2, the p and the 4 mean?', a: '2 = period / energy level, p = block (sublevel), 4 = number of electrons (the 4th column of the p-block).' },
+  { q: 'Which energy level does the d-block use? The f-block?', a: 'd-block: n − 1 (period 4 → 3d). f-block: n − 2 (period 6 → 4f).' },
+  { q: '3d or 4s: which has more energy, and which fills first?', a: '3d has MORE energy than 4s, so 4s fills first.' },
+  { q: 'Filling order through 7s?', a: '1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s' },
+  { q: 'Which of 3d, 3p, 2s, 2p has the lowest energy?', a: '2s.' },
+  { q: 'What are valence electrons?', a: 'The outermost electrons: the electrons in the highest energy level.' },
+  { q: 'Valence electrons in helium versus the other noble gases?', a: 'Helium has 2; every other noble gas has 8.' },
+  { q: 'Group number → valence electrons (main groups)?', a: 'Group 1 = 1, group 2 = 2, groups 13–18 = 3 to 8 (the last digit). He is 2.' },
+  { q: 'How do you draw an orbital diagram?', a: 'Boxes for orbitals (s 1, p 3, d 5, f 7) in energy order; one ↑ in every box of a sublevel first (Hund), then add ↓ to pair (Pauli).' },
+  { q: 'How do you find unpaired electrons?', a: 'Count the boxes with a single arrow. Full sublevels have none; in a partly filled sublevel with k electrons and m boxes, unpaired = k if k ≤ m, else 2m − k.' },
+  { q: 'Which period-4 atom has the most unpaired electrons?', a: 'Chromium: 4s¹ 3d⁵ = 6 unpaired electrons.' },
+  { q: 'How do you write shorthand configurations (class method)?', a: 'Go up one period and all the way right to a noble gas, put it in brackets, then write what is left over.' },
+  { q: 'Atomic numbers of the noble gases He, Ne, Ar, Kr, Xe, Rn?', a: '2, 10, 18, 36, 54, 86.' },
+  { q: 'Why is antimony [Kr] 5s² 4d¹⁰ 5p³ and not [Xe] 5p³?', a: 'Go up ONE period: antimony is in period 5, so the core is the end of period 4 (krypton). Xenon has 54 electrons, more than antimony’s 51.' },
+  { q: 'Class exception: chromium?', a: `${shortText('Cr')} (expected [Ar] 4s² 3d⁴). Half-full 3d is more stable.` },
+  { q: 'Class exception: copper?', a: `${shortText('Cu')} (expected [Ar] 4s² 3d⁹). Full 3d is more stable.` },
+  { q: 'Other atoms that use the d⁴ / d⁹ exception in class?', a: `Mo ${shortText('Mo')}, Ag ${shortText('Ag')}, Au ${shortText('Au')}.` },
+  { q: 'Which d endings are exceptions, and which atoms are NOT?', a: 'Only d⁴ → s¹d⁵ and d⁹ → s¹d¹⁰. Zn (3d¹⁰), Mn (3d⁵) and Tc (4d⁵) keep s².' },
+  { q: 'Three kinds of extra-stable arrangements?', a: 'Full energy levels, full sublevels, and half-full sublevels.' },
+  { q: 'How do you write an ion configuration (class method)?', a: 'Find the atomic number; subtract electrons for a + charge, add for a − charge; then write the configuration for that many electrons.' },
+  { q: 'Which ions have the same electrons as argon?', a: 'P³⁻, S²⁻, Cl⁻, K⁺, Ca²⁺ (18 electrons each).' },
+  { q: 'Configuration of B³⁺?', a: `${longText('B', 3)} (2 electrons, same as helium).` },
+  { q: 'Configuration of Te²⁻ (shorthand)?', a: shortText('Te', -2) },
+  { q: 'Configuration of Ba²⁺ (shorthand)?', a: `${shortText('Ba', 2)}, the same 54 electrons as [Xe].` },
+  { q: 'What does the teacher’s notation Te⁻² or Ba⁺² mean?', a: 'Te²⁻ and Ba²⁺: the number is how many electrons, the sign is the direction (− gained, + lost).' },
+  { q: 'Atomic radius trend?', a: 'Increases down a group; decreases left to right across a period (largest: Fr, smallest: He).' },
+  { q: 'Why does atomic radius decrease across a period?', a: 'More protons pull the SAME energy level in tighter.' },
+  { q: 'Why does atomic radius increase down a group?', a: 'Each period adds an energy level: outer electrons are farther away and more shielded.' },
+  { q: 'Cation vs its atom? Anion vs its atom?', a: 'Cation is smaller (lost electrons, often a whole level); anion is larger (gained electrons, more repulsion).' },
+  { q: 'First ionization energy: definition and trend?', a: 'Energy needed to remove the first (outermost) electron from a neutral atom; increases up and to the right.' },
+  { q: 'Electronegativity: definition and trend?', a: 'Ability of an atom to attract shared electrons in a bond; increases up and to the right. Fluorine is highest.' },
+  { q: 'Electron affinity: definition and trend?', a: 'Energy change when an atom gains an electron; generally increases up and to the right, halogens greatest.' },
+  { q: 'Which trends run opposite to atomic radius?', a: 'First ionization energy, electronegativity and electron affinity (they increase up and to the right; radius increases down and to the left).' },
+  { q: 'How do you compare two atoms for a trend?', a: 'Same group → period decides. Same period → group decides. Mixed → period first, then group. Write (period, group) beside each element.' },
+  { q: 'Ar vs F: which has the larger first ionization energy?', a: 'F: it is in period 2 (higher on the table); period decides first.' },
+  { q: 'Which families are in groups 1, 2, 3–12, 17 and 18?', a: 'Alkali metals (1, not H), alkaline earth metals (2), transition metals (3–12, the d-block), halogens (17), noble gases (18).' },
+  { q: 'Where are metals and nonmetals on the table?', a: 'Metals are left of the stair-step line; nonmetals are right of it.' },
+  { q: 'Is hydrogen an alkali metal?', a: 'No. It is in group 1 but is a nonmetal.' },
+  { q: 'Are noble gases included in electronegativity and electron affinity?', a: 'Usually not: they rarely form bonds and have a full outer level. (Mg or Ne for electronegativity → Mg.)' },
+  { q: 'How many electrons fit in energy levels 1, 2, 3, 4?', a: '2, 8, 18, 32 (2n²).' },
+  { q: 'How do you tell a Pauli violation from a Hund violation?', a: 'Pauli: two arrows pointing the same way in one box. Hund: a pair formed while another box in the same sublevel is empty.' },
+  { q: 'What is a typical Aufbau violation in a diagram?', a: 'A higher sublevel holds electrons while a lower one is not full (3p used with 3s empty; 3d used before 4s).' },
+  { q: 'Valence electrons of Ga (4s² 3d¹⁰ 4p¹)?', a: '3 (count only the highest energy level, n = 4).' },
+  { q: 'What does Unit 3 Review #52 “I vs. I” mean?', a: 'I vs I⁻: the anion is larger than the atom.' },
+]
+
+export default {
+  n: 3,
+  title: 'Electron configuration, orbital diagrams & periodic trends',
+  tagline: 'Electrons fill in a pattern. Learn the pattern and every configuration, diagram and trend question becomes a lookup.',
+  teacherFocus,
+  topics,
+  minutes: { read: 55, practice: 60 },
+  sections,
+  checklist,
+  cards,
+  items: ITEMS,
+}

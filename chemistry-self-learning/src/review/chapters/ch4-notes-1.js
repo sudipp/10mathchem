@@ -1,0 +1,292 @@
+// Chapter 4 notes, part 1: bonding, Lewis structures, resonance, VSEPR shapes, polarity.
+import { p, list, table, rule, trap, tip, steps, example, beyond, section } from '../build.js'
+import { MOLS, molExample, angleText, polarWord } from './ch4-shared.js'
+
+const ex = (key, q) => molExample(key, q)
+
+export const sections1 = [
+  section('c4-overview', 'Chapter 4 at a glance: what the exam will ask', 1, [
+    p(`Chapter 4 is the biggest chapter on the cumulative exam, and it has two halves that rarely mix on one question. **Half A is structure**: valence electrons, Lewis structures, resonance, VSEPR shapes and polarity. **Half B is language**: writing formulas and names for Type I, Type II and Type III ionic compounds, covalent (molecular) compounds, acids, bases and the special cases from Mr. Hoyer's nomenclature flowchart. Everything in this guide comes from the class notes and worksheets, so when a textbook habit disagrees with the class rule, **the class rule wins**.`),
+    table('The skills and what you must produce', ['Skill', 'You are given → you produce', 'Class source'], [
+      ['Valence electrons & dots', 'an element or group number → valence e⁻ and a dot symbol', 'Lewis Structures notes'],
+      ['Lewis structures', 'formula → total valence e⁻, bonding pairs, lone pairs on the central atom', 'Lewis Structure WS, VSEPR WS'],
+      ['Resonance', 'a structure → yes or no (and how many forms)', 'VSEPR WS (last column)'],
+      ['VSEPR shape & angle', 'bonding pairs + lone pairs → one of the 7 class shapes and its angle', 'VSEPR chart'],
+      ['Polarity', 'a molecule → polar or nonpolar by the class rule', 'VSEPR & Polarity notes'],
+      ['Type I ionic', 'metal from 1A, 2A, 3A (Al), Ag, Zn, Cd + nonmetal → formula ↔ name', 'Type I notes + WS'],
+      ['Type II ionic', 'any other metal + nonmetal → formula ↔ name with a Roman numeral', 'Type II notes + WS'],
+      ['Type III ionic', 'anything with a polyatomic ion → formula ↔ name', 'Type III WS + ion list'],
+      ['Covalent naming', 'two nonmetals → prefix name ↔ formula', 'Covalent Nomenclature WS'],
+      ['Flowchart specials', 'acids, bases, diatomic elements, alkanes', 'Nomenclature Flow Chart'],
+    ]),
+    list([
+      '**Count, do not draw.** You cannot type a drawing, so the practice questions grade the counts a correct drawing gives you: total valence electrons, bonding pairs, lone pairs, shape, angle, polarity, resonance.',
+      '**Classify first when naming.** Most naming mistakes are not spelling mistakes: the student used the wrong system (prefixes on an ionic compound, no Roman numeral on iron). The "Name any compound" section gives a short classification routine to run before you write anything.',
+      '**The 26 polyatomic ions are free points** if you memorize them (name ↔ formula ↔ charge). Use the memory-strategy section and the flashcards.',
+      '**Three things the teacher repeats on every sheet:** (1) reduce ionic subscripts, never covalent ones; (2) polyatomic ions go in parentheses only when you need more than one; (3) Roman numeral = the cation charge, not a subscript.',
+    ]),
+    tip('Reading plan for tomorrow: read the sections marked must-know in order (valence → Lewis → VSEPR → polarity → naming strategy → Type I → II → polyatomic list → Type III → covalent → acids/special), then do the chapter drill, then the flashcards, and finish with the one-page cheat sheet at the end.'),
+    trap('Do not mix the two halves. "Polar" and "ionic" are different ideas (a molecule can be polar and covalent). "Resonance" has nothing to do with Roman numerals. "Type III" is not a shape. Keep Half A (structure) and Half B (names) in separate boxes in your head.'),
+  ]),
+
+  section('c4-valence-dots', 'Valence electrons and Lewis dot symbols', 1, [
+    p(`**Valence electrons** are the electrons in an atom's outermost energy level. They are the only electrons involved in bonding. For a main-group element the number of valence electrons equals the **group number** (1A to 8A): the vertical columns of the periodic table are groups. Helium is the one exception in group 8A: it has only 2.`),
+    table('Valence electrons by group (main groups)', ['Group', '1A (1)', '2A (2)', '3A (13)', '4A (14)', '5A (15)', '6A (16)', '7A (17)', '8A (18)'], [
+      ['Valence e⁻', '1', '2', '3', '4', '5', '6', '7', '8 (He: 2)'],
+      ['Example', 'Li, Na', 'Be, Mg', 'B, Al', 'C, Si', 'N, P', 'O, S', 'F, Cl', 'Ne, Ar'],
+      ['Dot pattern', '1 single', '2 singles', '3 singles', '4 singles', '3 singles + 1 pair', '2 singles + 2 pairs', '1 single + 3 pairs', '4 pairs'],
+    ], 'The class periodic table labels the p-block columns 13 to 18. Shortcut: for groups 13–18 subtract 10 (group 16 → 6 valence electrons). Transition metals (groups 3–12) are not given Lewis symbols: "we will not draw Bohr models for transition metals".'),
+    steps('Drawing a Lewis dot symbol (class steps)', [
+      'Determine how many valence electrons the atom has (its group number).',
+      'Write the symbol of the atom.',
+      'Place one electron on each of the four "sides" (top, right, bottom, left) before pairing any. No more than two electrons per side.',
+      'When all four sides have one dot, start pairing, until every valence electron is placed.',
+    ]),
+    example('Draw the Lewis dot symbol of oxygen.', [
+      'Oxygen is in group 6A → 6 valence electrons.',
+      'Write O and put one dot on each of the four sides (4 dots used).',
+      'Pair up the remaining 2 dots on two of the sides.',
+    ], 'O with 6 dots: two sides hold a pair and two sides hold a single dot (2 lone pairs + 2 unpaired electrons).'),
+    example('Draw the Lewis dot symbols of N, Ca and Cl.', [
+      'N: group 5A → 5 dots. Four singles first, then one pair: 3 single dots + 1 pair.',
+      'Ca: group 2A → 2 dots, one on each of two sides.',
+      'Cl: group 7A → 7 dots: four singles, then three pairs: 1 single dot + 3 pairs.',
+    ], 'N: 5 dots (1 pair, 3 singles) · Ca: 2 dots · Cl: 7 dots (3 pairs, 1 single).'),
+    example(`Show the Lewis symbols of the ions Na⁺¹ and Cl⁻¹.`, [
+      'Na has 1 valence electron. It LOSES it to become Na⁺¹, so its Lewis symbol is just Na⁺¹ (the one valence electron is gone; some books also show the filled shell underneath).',
+      'Cl has 7 valence electrons. It GAINS 1 to become Cl⁻¹: 8 dots (4 pairs), written inside brackets with the 1− charge outside.',
+    ], 'Na⁺¹ (no valence dots left) and [Cl]⁻¹ with 8 dots. Metals lose electrons (cations, +); nonmetals gain electrons (anions, −).'),
+    rule('The octet rule', 'Atoms tend to have 8 valence electrons (an octet), like the noble gases. Hydrogen is the exception: it needs only 2 (a duet). Atoms that do not already have 8 form bonds, share electrons with other atoms, to reach it.'),
+    list([
+      'Each **bond line is 2 electrons** (one shared pair). A double bond is 4 e⁻; a triple bond is 6 e⁻.',
+      'A **lone pair** is a pair of valence electrons that is not in a bond. A **bonding pair** is a shared pair.',
+      'To get valence electrons of an **ion**: cations LOSE electrons (subtract the charge), anions GAIN electrons (add the charge).',
+    ]),
+    trap('Do not pair dots too early. Oxygen is NOT ":O:" with three pairs and no singles: put one dot on each of the 4 sides first, then pair. And never draw a Lewis symbol for a transition metal. Do not use group 3–12 numbers as valence electrons.'),
+    tip(`Quick check for any main-group atom: valence electrons = group number (1A–8A). So C = 4, N = 5, O = 6, F = 7, S = 6, P = 5, Si = 4, B = 3, Cl = 7, Se = 6, H = 1. These are the numbers you add up for every Lewis structure.`),
+  ]),
+
+  section('c4-ionic-covalent', 'Ionic vs covalent bonding', 1, [
+    p('Atoms bond in two basic ways. In an **ionic** compound electrons are **transferred** from a metal to a nonmetal: the metal becomes a positive ion (cation) and the nonmetal a negative ion (anion), and opposite charges attract. In a **covalent** (molecular) compound two nonmetals **share** electron pairs.'),
+    table('Ionic vs covalent', ['', 'Ionic', 'Covalent (molecular)'], [
+      ['What happens to electrons', 'transferred from the metal to the nonmetal', 'shared between two nonmetals'],
+      ['Particles', 'cation (+) and anion (−)', 'neutral molecules'],
+      ['Made from', 'metal + nonmetal (or a polyatomic ion, including ammonium NH₄⁺¹)', 'nonmetal + nonmetal'],
+      ['What the formula means', 'the simplest ratio of ions: **reduce** the subscripts', 'the actual atoms in one molecule: **never reduce**'],
+      ['Name system', 'cation name + anion name; Roman numeral for Type II; NO prefixes', 'prefixes (mono, di, tri…) + -ide'],
+      ['Examples', 'NaCl, CaO, Fe₂O₃, K₂CO₃, NH₄Br', 'CO₂, N₂O₄, PCl₃, CCl₄, H₂O'],
+    ]),
+    rule('Cation and anion', 'Cation = "+" ion formed when an atom LOSES electron(s). Anion = "−" ion formed when an atom GAINS electron(s). A cat-ion is pawsitive (the t is a + sign). Metals lose electrons, nonmetals gain them.'),
+    example('Classify each as ionic or covalent: NaCl, CO₂, K₂SO₄, NH₄Cl, SO₃, CaO.', [
+      'NaCl: metal (Na) + nonmetal (Cl) → ionic.',
+      'CO₂: two nonmetals → covalent.',
+      'K₂SO₄: metal (K) + a polyatomic ion → ionic. (The S–O bonds inside sulfate are covalent, but the compound is ionic.)',
+      'NH₄Cl: no metal, but NH₄⁺¹ is a polyatomic cation → ionic.',
+      'SO₃: two nonmetals → covalent.',
+      'CaO: metal + nonmetal → ionic.',
+    ], 'NaCl, K₂SO₄, NH₄Cl, CaO are ionic; CO₂ and SO₃ are covalent.'),
+    trap(['Ammonium compounds (NH₄Cl, NH₄Br, (NH₄)₂SO₄) are made only of nonmetals but are IONIC, because NH₄⁺¹ is a cation. They are named like Type III ionic compounds, not with prefixes.', 'A compound with a polyatomic ion is ionic even though it contains covalent bonds inside the ion.', 'Never put prefixes (di-, tri-) in an ionic name and never put a Roman numeral in a covalent name.']),
+    beyond('A continuum, not a switch', 'Real bonds lie on a spectrum set by the difference in electronegativity: a large difference gives ionic, a small difference gives covalent, and in between the bond is polar covalent. The class rule (metal + nonmetal = ionic, two nonmetals = covalent) is the right sorting rule for every compound on the exam.'),
+  ]),
+
+  section('c4-lewis-method', 'Lewis structures: the class method', 1, [
+    p('A **Lewis structure** is a picture of the electron arrangement in a molecule or ion. It follows the **octet rule** (8 valence electrons around each atom; hydrogen needs only 2). Use exactly the steps below, in this order, every time.'),
+    steps('Lewis structure: the class steps', [
+      'Find the TOTAL number of valence electrons (add the group numbers of every atom, then adjust for the charge of an ion).',
+      'ARRANGE the atoms around the central atom.',
+      'Form BONDS between the central atom and each outside atom (each line = 2 electrons).',
+      'DISTRIBUTE the remaining electrons, outside atoms first, remembering the octet rule.',
+      `If there are not enough electrons to go around (the central atom is short of an octet), form DOUBLE or TRIPLE bonds by turning lone pairs from the outside atoms into extra bonds.`,
+    ]),
+    rule('Total valence electrons', 'Add the group number of every atom. For an ANION add the charge (more electrons); for a CATION subtract the charge. Example: [NO₃]⁻¹ = 5 + 3(6) + 1 = 24. [NH₄]⁺¹ = 5 + 4(1) − 1 = 8.'),
+    table('Which atom is central?', ['Guideline', 'Examples'], [
+      ['Hydrogen is NEVER central (it can make only one bond).', 'H₂O: O is central. NH₃: N is central.'],
+      ['The central atom is usually the one written first (other than H), or the single unique atom.', 'CF₄: C. SiF₄: Si. SO₂: S. [PO₄]⁻³: P.'],
+      ['Carbon is almost always central in carbon compounds.', 'HCN: C is in the middle (H–C≡N). [HCO₂]⁻¹: C is central, both O attached to C (the worksheet tells you).'],
+      ['The sheet may tell you the skeleton (ONF, HSiP): use it as written.', 'ONF: N central, O and F attached. HSiP: Si central, H and P attached.'],
+    ]),
+    table('Typical number of bonds (neutral atoms) — a fast sanity check', ['Atom', 'Bonds', 'Lone pairs', 'Atom', 'Bonds', 'Lone pairs'], [
+      ['H', '1', '0', 'N, P', '3', '1'],
+      ['C, Si', '4', '0', 'O, S, Se', '2', '2'],
+      ['B (exception)', '3', '0', 'F, Cl, Br, I', '1', '3'],
+    ], 'If an outside atom has a different bond count than this table, check your work. This explains why halogens and H are always outside atoms with single bonds.'),
+    ex('CF4', 'Draw the Lewis structure of CF₄ (class example).'),
+    ex('CH4'),
+    ex('NH3'),
+    ex('H2O'),
+    ex('SiF4'),
+    ex('NCl3'),
+    trap([
+      'Forgetting to adjust for the charge on an ion: [NO₃]⁻¹ has 24 valence electrons, not 23.',
+      'Giving hydrogen more than 2 electrons, or putting H in the middle.',
+      'Spending leftover electrons on the central atom BEFORE finishing the outside atoms. Outside atoms first.',
+      'Counting lone pairs on the OUTSIDE atoms as lone pairs "around the central atom". The VSEPR tally only counts pairs on the central atom.',
+      'Forgetting the brackets and the charge when you draw an ion.',
+    ]),
+    tip('Always finish with the electron bookkeeping line: (number of bonding pairs × 2) + (number of lone pairs × 2) must equal the total valence electrons. If it does not, you lost or invented electrons.'),
+  ]),
+
+  section('c4-lewis-multiple', 'Double and triple bonds, and polyatomic ions', 1, [
+    p('When there are not enough electrons for every atom to have an octet, atoms **share more than one pair**. A **double bond** shares 2 pairs (4 e⁻); a **triple bond** shares 3 pairs (6 e⁻). You never add electrons: you move a lone pair from an outside atom into the space between the two atoms.'),
+    rule('How to know a double or triple bond is needed', 'After steps 1–4 count the electrons around the CENTRAL atom (each bond counts 2, each lone pair counts 2). If it has fewer than 8 (6 for boron is the standard exception), turn one lone pair from an outside atom into an extra bond for each missing 2 electrons. H and the halogens F, Cl, Br, I never form double bonds here; O, S, N and C outside atoms can.'),
+    table('Bond types', ['Bond', 'Shared pairs', 'Electrons', 'Drawn as', 'Class examples'], [
+      ['single', '1', '2', 'X–Y', 'CH₄, H₂O, CF₄'],
+      ['double', '2', '4', 'X=Y', 'CO₂, one of the O in [NO₃]⁻¹'],
+      ['triple', '3', '6', 'X≡Y', 'N₂, HCN (C≡N), CO'],
+    ]),
+    ex('CO2', 'Draw the Lewis structure of CO₂ (class example).'),
+    ex('HCN', 'Draw the Lewis structure of HCN (class example).'),
+    ex('N2', 'Draw the Lewis structure of N₂.'),
+    ex('CO', 'Draw the Lewis structure of CO (Lewis Structure WS).'),
+    ex('HSiP', 'Draw the Lewis structure of HSiP (Lewis Structure WS): Si is the central atom.'),
+    ex('ONF', 'Draw the Lewis structure of ONF (Lewis Structure WS): N is the central atom.'),
+    p(`**Polyatomic ions.** For an ion, put the structure in **square brackets** and write the charge outside the top right corner. The charge belongs to the whole ion, not to one atom. Adjust the valence-electron total for the charge before you start.`),
+    ex('NH4', 'Draw the Lewis structure of [NH₄]⁺¹ (class example).'),
+    ex('NO3', 'Draw the Lewis structure of [NO₃]⁻¹ (class example).'),
+    ex('PO4', 'Draw the Lewis structure of [PO₄]⁻³ (Lewis Structure WS).'),
+    ex('ClO3', 'Draw the Lewis structure of [ClO₃]⁻¹ (Lewis Structure WS).'),
+    ex('ClO4', 'Draw the Lewis structure of [ClO₄]⁻¹ (Lewis Structure WS).'),
+    ex('HCO2', 'Draw the Lewis structure of [HCO₂]⁻¹ (Lewis Structure WS): C is central and both O attach to C.'),
+    trap([
+      'Do not add electrons to fix an octet. Move a lone pair from an outside atom into a bond.',
+      'A multiple bond counts as ONE bonding pair when you tally for VSEPR.',
+      'Do not make double bonds to H or to halogens (F, Cl, Br, I).',
+      '[NO₃]⁻¹, [CO₃]⁻² etc. need brackets AND the charge. Without them the drawing is incomplete.',
+      'For [PO₄]⁻³, [ClO₃]⁻¹ and [ClO₄]⁻¹ the class method uses ALL SINGLE bonds: the octets are already satisfied, so no double bond is "needed".',
+    ]),
+    beyond('Formal charge and expanded octets', 'Many chemistry courses use formal charge and draw [PO₄]⁻³ or [ClO₄]⁻¹ with some P=O or Cl=O double bonds (an "expanded octet"). If your teacher draws those, nothing that is asked on the class sheets changes: the central atom still has 4 bonding pairs, 0 lone pairs for [PO₄]⁻³ and [ClO₄]⁻¹, or 3 bonding pairs and 1 lone pair for [ClO₃]⁻¹, so the shapes are tetrahedral, tetrahedral and trigonal pyramidal.'),
+  ]),
+
+  section('c4-resonance', 'Resonance', 1, [
+    rule('Resonance (class definition)', 'Resonance structures are molecules that cannot be correctly represented by a single Lewis structure. The actual structure is an AVERAGE of all the possibilities. Show all possible structures separated by a double-headed arrow (↔).'),
+    p('Resonance appears when the central atom needs a double bond and that double bond could be drawn to more than one **equivalent** outside atom. Every placement is equally good, so no single drawing is right; the real molecule is the average, with all the central–outside bonds identical (between a single and a double bond in length).'),
+    steps('Does it have resonance? (class method)', [
+      'Draw the Lewis structure with all single bonds, then check the central atom for an octet.',
+      'If the central atom is short, you must make a double bond (step 5). Count how many outside atoms of the SAME element could take it.',
+      'If there are 2 or more equivalent choices for ONE double bond → **resonance: yes**, with that many structures.',
+      'If the double or triple bonds are forced (only one place they can go, or every outside atom already has one) → **resonance: no**.',
+      'If no double bond is needed at all → **resonance: no**.',
+    ]),
+    table('Resonance in the class molecules', ['Molecule', 'Resonance?', 'Structures', 'Why'], [
+      ['[NO₃]⁻¹', 'yes', '3', 'one N=O double bond can be on any of the 3 O'],
+      ['[CO₃]⁻²', 'yes', '3', 'one C=O double bond can be on any of the 3 O'],
+      ['SeO₃', 'yes', '3', 'one Se=O double bond can be on any of the 3 O'],
+      ['SO₃', 'yes', '3', 'one S=O double bond can be on any of the 3 O'],
+      ['[SiS₃]⁻²', 'yes', '3', 'one Si=S double bond can be on any of the 3 S'],
+      ['SO₂', 'yes', '2', 'one S=O double bond can be on either O'],
+      ['[NO₂]⁻¹', 'yes', '2', 'one N=O double bond can be on either O'],
+      ['[HCO₂]⁻¹', 'yes', '2', 'the C=O can go to either O (H cannot take it)'],
+      ['CO₂', 'no', '1', 'two double bonds are needed and both O take one: O=C=O is the only way'],
+      ['HCN, N₂, CO, HSiP', 'no', '1', 'the triple bond has only one place to go'],
+      ['ONF', 'no', '1', 'only O can take the double bond (F never does)'],
+      ['CH₄, NH₃, H₂O, CF₄, SiF₄, NCl₃, [NH₄]⁺¹, CBr₄', 'no', '1', 'all single bonds'],
+      ['BF₃', 'no', '1', 'boron is the octet exception (stable with 6): no double bond needed'],
+      ['[PO₄]⁻³, [ClO₃]⁻¹, [ClO₄]⁻¹', 'no (class method)', '1', 'octets are already complete with single bonds'],
+    ]),
+    example('Show the resonance structures of [NO₃]⁻¹ and of SO₂.', [
+      '[NO₃]⁻¹ has 24 valence electrons. After 3 single bonds and 3 full oxygens, N has only 6 e⁻, so ONE N=O double bond is made. It can be on any of 3 O.',
+      '[NO₃]⁻¹: [N(=O)(–O)(–O)]⁻¹ ↔ [N(–O)(=O)(–O)]⁻¹ ↔ [N(–O)(–O)(=O)]⁻¹.',
+      'SO₂ has 18 valence electrons. S has 2 bonds + 1 lone pair = 6 e⁻, so ONE S=O double bond is made. It can be on either O.',
+      'SO₂: O=S–O ↔ O–S=O. The real molecule is the average of the two.',
+    ], 'NO₃⁻¹: 3 resonance structures. SO₂: 2 resonance structures. Join them with ↔ and draw brackets and the charge on every form of an ion.'),
+    trap([
+      'Resonance structures are NOT the molecule flipping back and forth. They are different drawings of ONE structure that is the average.',
+      'Use a double-headed arrow ↔ between resonance structures, not an equilibrium arrow ⇌.',
+      'CO₂ does NOT have resonance in the class method: both O are already used, so O=C=O is the only structure.',
+      'Do not move atoms between resonance structures. Only the position of the double bond (and its electrons) changes.',
+      'The ammonium ion, water, methane, ammonia and every all-single-bond molecule have no resonance.',
+    ]),
+    beyond('BF₃ and the phosphate family', 'BF₃ is the standard octet exception: boron is stable with 6 electrons, so the class answer is "no resonance". With formal charge, some courses draw [PO₄]⁻³ and [ClO₄]⁻¹ with double bonds and call them resonance. On the class worksheets resonance is only asked where the class method forces a double bond.'),
+  ]),
+
+  section('c4-vsepr', 'VSEPR theory and the 7 class shapes', 1, [
+    p('**VSEPR** stands for Valence Shell Electron Pair Repulsion. Electron pairs repel each other, so they arrange themselves around the central atom as far apart as possible. That arrangement decides the 3-D shape of the molecule. There are two kinds of pairs around the central atom: **bonding pairs** (electrons in a bond) and **lone pairs** (non-bonding electrons). **Lone pairs repel more strongly than bonding pairs**, so they squeeze the bond angles smaller.'),
+    steps('Finding the shape (class method)', [
+      'Draw the Lewis structure.',
+      'Tally the electron pairs around the CENTRAL atom: bonding pairs and lone pairs. A double or triple bond counts as ONE bonding pair.',
+      'Look up (bonding pairs, lone pairs) in the VSEPR chart: it gives the shape and the bond angle.',
+    ]),
+    table('The VSEPR chart (you need all 7 rows and their angles)', ['Bonding pairs', 'Lone pairs', 'Shape', 'Angle', 'Class examples'], [
+      ['1', '0', 'linear', '180°', 'N₂ (a diatomic: only one bond, no central atom)'],
+      ['2', '0', 'linear', '180°', 'CO₂, HCN, CS₂, HSiP'],
+      ['3', '0', 'trigonal planar', '120°', 'BF₃, [NO₃]⁻¹, [CO₃]⁻², SeO₃, [SiS₃]⁻²'],
+      ['2', '1', 'bent', '<120°', 'SO₂, [NO₂]⁻¹, ONF'],
+      ['4', '0', 'tetrahedral', '109.5°', 'CH₄, CF₄, CBr₄, [NH₄]⁺¹, [PO₄]⁻³'],
+      ['3', '1', 'trigonal pyramidal', '107°', 'NH₃, NCl₃, [ClO₃]⁻¹'],
+      ['2', '2', 'bent', '104.5°', 'H₂O'],
+    ]),
+    rule('Lone pairs reduce bond angles', 'Four pairs on the central atom, three different shapes: CH₄ (0 lone pairs) 109.5° → NH₃ (1 lone pair) 107° → H₂O (2 lone pairs) 104.5°. Each lone pair takes up extra room and pushes the bonds closer together.'),
+    tip('Learn the chart as three families. THREE pairs total: (3,0) trigonal planar 120°, (2,1) bent <120°. FOUR pairs total: (4,0) tetrahedral 109.5°, (3,1) trigonal pyramidal 107°, (2,2) bent 104.5°. TWO pairs: (2,0) linear 180° (and the diatomic (1,0)). Add the two numbers to see the family, then remove lone pairs.'),
+    example('Give the shape and angle of N₂, HCN, [CO₃]⁻², SO₂, CH₄, NH₃, H₂O, CBr₄ (VSEPR notes).', [
+      'N₂ (10 e⁻): triple bond N≡N. Class chart row (1 bonding pair, 0 lone pairs) → linear, 180°.',
+      'HCN (10 e⁻): H–C≡N. C has 2 bonding pairs (the C≡N triple bond counts once), 0 lone pairs → linear, 180°.',
+      '[CO₃]⁻² (24 e⁻): C has 3 bonding pairs (one C=O + two C–O), 0 lone pairs → trigonal planar, 120°.',
+      'SO₂ (18 e⁻): S has 2 bonding pairs and 1 lone pair → bent, <120°.',
+      'CH₄ (8 e⁻): 4 bonding pairs, 0 lone pairs → tetrahedral, 109.5°.',
+      'NH₃ (8 e⁻): 3 bonding pairs, 1 lone pair → trigonal pyramidal, 107°.',
+      'H₂O (8 e⁻): 2 bonding pairs, 2 lone pairs → bent, 104.5°.',
+      'CBr₄ (32 e⁻): 4 bonding pairs, 0 lone pairs → tetrahedral, 109.5°.',
+    ], 'N₂ linear 180° · HCN linear 180° · [CO₃]⁻² trigonal planar 120° · SO₂ bent <120° · CH₄ tetrahedral 109.5° · NH₃ trigonal pyramidal 107° · H₂O bent 104.5° · CBr₄ tetrahedral 109.5°.'),
+    trap([
+      'A double or triple bond is ONE bonding pair, not two or three. CO₂ is (2,0), not (4,0).',
+      'Count only the pairs on the CENTRAL atom. Lone pairs on the outside atoms do not change the shape.',
+      '"Bent" appears twice: (2,1) is bent <120° and (2,2) is bent 104.5°. The lone-pair count decides which angle.',
+      'Water is bent, not tetrahedral: the class shape names only the position of the ATOMS, so the 2 lone pairs are not part of the name.',
+      'Do not guess the shape from the number of atoms. SO₂ and CO₂ have the same number of atoms but different shapes (bent vs linear), because S has a lone pair.',
+    ]),
+    beyond('Electron geometry vs molecular geometry', 'Many textbooks name the arrangement of ALL electron pairs (electron geometry: 4 pairs → tetrahedral for CH₄, NH₃ and H₂O) separately from the shape of the atoms (molecular geometry: tetrahedral, trigonal pyramidal, bent). The class chart gives the molecular geometry directly. VSEPR also describes 5 and 6 pairs (trigonal bipyramidal, octahedral), but those are not on the class chart.'),
+  ]),
+
+  section('c4-polarity', 'Molecular polarity: the class rule', 1, [
+    rule('The class polarity rule', 'A molecule is POLAR if there are DIFFERENT outside atoms OR there are LONE PAIR(S) around the central atom. Otherwise it is NONPOLAR.'),
+    steps('Applying the rule', [
+      'Draw the Lewis structure (or use the one you already have).',
+      'Look at the OUTSIDE atoms: are they all the same element? If NOT → polar.',
+      'Look at the CENTRAL atom: does it have any lone pairs? If YES → polar.',
+      'If the outside atoms are all identical AND the central atom has no lone pairs → nonpolar.',
+    ]),
+    table('Polarity of the class molecules', ['Molecule', 'Outside atoms', 'Lone pairs on central atom', 'Polarity'], [
+      ['H₂O', 'H, H (same)', '2', 'POLAR (lone pairs)'],
+      ['NH₃, NCl₃, [ClO₃]⁻¹', 'all the same', '1', 'POLAR (lone pair)'],
+      ['SO₂, [NO₂]⁻¹', 'O, O (same)', '1', 'POLAR (lone pair)'],
+      ['HCN, HSiP, ONF, CO', 'different', '—', 'POLAR (different outside atoms)'],
+      ['[HCO₂]⁻¹', 'H, O, O (different)', '0', 'POLAR (different outside atoms)'],
+      ['CH₂Cl₂, CHCl₃, CH₃Cl', 'H and Cl (different)', '0', 'POLAR (different outside atoms)'],
+      ['CBr₄, CF₄, CH₄, SiF₄', 'all the same', '0', 'NONPOLAR'],
+      ['CO₂, CS₂', 'same', '0', 'NONPOLAR'],
+      ['BF₃, SeO₃, [NO₃]⁻¹, [CO₃]⁻², [SiS₃]⁻²', 'same', '0', 'NONPOLAR'],
+      ['[NH₄]⁺¹, [PO₄]⁻³, [ClO₄]⁻¹', 'same', '0', 'NONPOLAR (by the rule; the ion charge is a separate idea)'],
+      ['N₂ (or any diatomic of one element)', 'same', '0', 'NONPOLAR'],
+    ]),
+    example('Is CBr₄ polar? Is H₂O polar? Is CH₂Cl₂ polar? (Class examples and one extra.)', [
+      'CBr₄: outside atoms are all Br (the same) and C has no lone pairs (4 bonding pairs) → nonpolar.',
+      'H₂O: O has 2 lone pairs → polar (the outside atoms H, H are the same, but the lone pairs decide).',
+      'CH₂Cl₂: C has no lone pairs, but the outside atoms are DIFFERENT (2 H and 2 Cl) → polar.',
+    ], 'CBr₄ nonpolar · H₂O polar · CH₂Cl₂ polar.'),
+    trap([
+      'Polar is not the same as ionic. A polar molecule is still covalent; ionic compounds are made of ions, not molecules.',
+      'Do not decide by the shape alone. NH₃ and BF₃ both have 3 outside atoms, but NH₃ (a lone pair) is polar and BF₃ (no lone pair, same outside atoms) is nonpolar.',
+      'Lone pairs on the OUTSIDE atoms do not count: only lone pairs on the central atom.',
+      'The charge on an ion is not "polarity": apply the rule to the shape, as you do for neutral molecules.',
+      'A diatomic of two different atoms (CO, HF) is polar; a diatomic of one element (N₂, O₂, Cl₂) is nonpolar.',
+    ]),
+    beyond('Why the rule works', 'Real polarity depends on whether the bond dipoles cancel. Identical outside atoms arranged symmetrically around a central atom with no lone pairs cancel (CBr₄, CO₂, BF₃); different outside atoms or a lone pair leave an unbalanced pull. For every molecule in this class the real answer agrees with the class rule.'),
+  ]),
+
+  section('c4-mol-table', 'Master table: every Lewis / VSEPR molecule from class', 1, [
+    p('This table lists every molecule and ion on the VSEPR Worksheet, the VSEPR notes, the Lewis Structure WS and the class Lewis examples. Cover the right-hand columns, try each one from the formula alone, and check. All numbers follow the class method; the polarity column uses the class rule.'),
+    table('Valence electrons, pairs on the central atom, shape, polarity, resonance', ['Molecule', 'Valence e⁻', 'Bonding pairs', 'Lone pairs', 'Shape', 'Angle', 'Polarity', 'Resonance'],
+      ['CF4', 'CO2', 'HCN', 'NH4', 'NO3', 'CH4', 'NH3', 'H2O', 'SiF4', 'NCl3', 'PO4', 'ClO3', 'ClO4', 'HSiP', 'CO', 'ONF', 'HCO2', 'SeO3', 'NO2', 'BF3', 'CBr4', 'SiS3', 'N2', 'CO3', 'SO2'].map(k => {
+        const m = MOLS[k]
+        return [m.label, String(m.ve), String(m.bp), String(m.lp), m.shape, angleText(m.angle), polarWord(m.polar), m.noRes ? 'no (class method)' : m.res ? 'yes' : 'no']
+      }),
+      'Diatomics (N₂, CO) use the class chart row (1 bonding pair, 0 lone pairs): there is no central atom.'),
+    list([
+      `**Valence electrons check:** CH₄, NH₃, H₂O, [NH₄]⁺¹ all have **8**. CF₄, SiF₄, CBr₄, [PO₄]⁻³, [ClO₄]⁻¹ all have **32**. SeO₃, [NO₃]⁻¹ (24 each), [CO₃]⁻², [SiS₃]⁻², BF₃ also **24**.`,
+      '**Pattern for the (3,1) trigonal pyramidal family:** NH₃, NCl₃, [ClO₃]⁻¹ (and PH₃, PCl₃, NF₃). Group 5A central atom with three single bonds, or an ion with the same electron count.',
+      '**Pattern for 24-electron planar family:** SeO₃, [NO₃]⁻¹, [CO₃]⁻², [SiS₃]⁻² (BF₃ is 24 too but has no double bond): 3 bonding pairs, 0 lone pairs, trigonal planar, 120°, nonpolar, resonance (except BF₃).',
+      '**Polar list to memorize:** H₂O, NH₃, NCl₃, [ClO₃]⁻¹, SO₂, [NO₂]⁻¹, ONF (lone pairs); HCN, HSiP, CO, [HCO₂]⁻¹ (different outside atoms).',
+    ]),
+    tip('When you are asked a "complete the row" question, do these in order: valence e⁻ → draw → tally pairs on the central atom → chart → polarity rule → resonance. Each column feeds the next; the polarity rule uses the same lone-pair count you just tallied.'),
+  ]),
+]
